@@ -29,10 +29,62 @@ export interface Project {
   featured: boolean
   year: string
   status: 'completed' | 'in-progress' | 'live'
-  metrics?: { label: { fr: string; en: string }; value: string }[]
+  /** `value` may differ by language (decimal separator) */
+  metrics?: { label: { fr: string; en: string }; value: string | { fr: string; en: string } }[]
 }
 
 export const projects: Project[] = [
+  {
+    id: 'assistant-sav-ia-ecommerce',
+    slug: 'assistant-sav-ia-ecommerce',
+    techSlug: 'rag-mcp-openai',
+    title: {
+      fr: 'Assistant SAV IA pour e-commerce — RAG + MCP + OpenAI',
+      en: 'AI Customer Support Assistant for E-commerce — RAG + MCP + OpenAI'
+    },
+    shortDescription: {
+      fr: 'Agent IA de service après-vente qui combine RAG sur les politiques, deux serveurs MCP et un routeur LLM. 13/14 réponses correctes à l’évaluation.',
+      en: 'AI customer support agent combining RAG over company policies, two MCP servers and an LLM router. 13/14 correct answers in evaluation.'
+    },
+    longDescription: {
+      fr: 'Assistant de service après-vente pour Varotra Mahomby, un e-commerce fictif basé à Madagascar (électroménager, artisanat, produits du terroir). Réalisé en 24 heures dans le cadre d’un test technique pour e-tsiry, puis déployé en HTTPS sur un VPS. L’assistant répond aux clients en combinant les politiques de l’entreprise (retours, remboursements, livraison internationale, réclamations), leurs données de commande et des calculs fiables. Méthode : conception, spécification et architecture par moi ; implémentation accélérée avec Claude Code ; chaque étape relue, testée et évaluée avant d’être livrée.',
+      en: 'Customer support assistant for Varotra Mahomby, a fictional e-commerce company based in Madagascar (home appliances, crafts, local produce). Built in 24 hours as a technical test for e-tsiry, then deployed over HTTPS on a VPS. The assistant answers customers by combining company policies (returns, refunds, international shipping, claims), their order data and reliable calculations. Method: design, specification and architecture by me; implementation accelerated with Claude Code; every step reviewed, tested and evaluated before delivery.'
+    },
+    challenge: {
+      fr: 'Un client pose des questions libres qui mélangent règles et données personnelles (« Ma commande est arrivée abîmée : combien serai-je remboursé, en ariary ? »). L’assistant doit choisir les bonnes sources, ne jamais inventer un montant, refuser ce qui sort de son périmètre, résister aux injections cachées dans un document ou une réclamation, et ne jamais exposer les commandes d’un autre client.',
+      en: 'Customers ask free-form questions that mix rules and personal data (“My order arrived damaged: how much will I be refunded, in ariary?”). The assistant must pick the right sources, never invent an amount, decline out-of-scope requests, resist injections hidden in a document or a claim, and never expose another customer’s orders.'
+    },
+    solution: {
+      fr: 'Un routeur (petit LLM, sortie structurée stricte) classe chaque question (RAG, MCP, hybride, hors sujet, clarification) et ne donne à l’agent que les outils utiles. L’agent OpenAI enchaîne les appels d’outils (6 étapes maximum) via un dispatcher qui valide les arguments, impose l’identifiant client côté code et journalise tout. Deux serveurs MCP séparés par niveau de privilège : « store » (stdio, SQLite en lecture seule sauf création de réclamation) et « services » (Streamable HTTP, remboursements et devises, sans accès aux données clients). Le RAG est local : Chroma, embeddings e5 multilingues, seuil de similarité calibré à 0,84. Les calculs sont faits par le code, jamais par le LLM. Sécurité en couches contre l’injection, confirmation humaine avant toute écriture, interface de chat avec étapes en direct, administration de la base de connaissances et évaluation automatique.',
+      en: 'A router (small LLM, strict structured output) classifies each question (RAG, MCP, hybrid, off-topic, clarification) and only hands the agent the tools it needs. The OpenAI agent runs a tool-call loop (6 steps max) through a dispatcher that validates arguments, enforces the customer ID in code and logs everything. Two MCP servers split by privilege level: “store” (stdio, SQLite read-only except claim creation) and “services” (Streamable HTTP, refunds and currency conversion, no access to customer data). RAG runs locally: Chroma, multilingual e5 embeddings, similarity threshold calibrated at 0.84. Calculations are done by code, never by the LLM. Layered defences against prompt injection, human confirmation before any write, a chat interface showing live steps, a knowledge-base admin and automated evaluation.'
+    },
+    architecture: {
+      fr: 'Question du client → routeur gpt-4.1-mini (sortie structurée) → agent OpenAI (boucle d’outils) → dispatcher (validation, identifiant client imposé, journal) → RAG local (Chroma + e5) · MCP store (stdio, SQLite) · MCP services (HTTP, remboursements et devises) → réponse sourcée et vérifiée',
+      en: 'Customer question → gpt-4.1-mini router (structured output) → OpenAI agent (tool loop) → dispatcher (validation, enforced customer ID, logs) → local RAG (Chroma + e5) · MCP store (stdio, SQLite) · MCP services (HTTP, refunds and currencies) → sourced, checked answer'
+    },
+    results: {
+      fr: 'Sur 14 cas d’évaluation (dont injections et document piégé) : 13/14 réponses correctes (93 %), routage conforme 14/14, latence moyenne 5,2 s. L’échec restant était un faux négatif du critère (« $ US » au lieu de « USD »). En relisant les réponses, j’ai aussi trouvé un faux positif (un retour à 45 jours annoncé possible) : corrigé en faisant calculer les jours par le code. Limites assumées : authentification des clients simulée, détection d’injection par expressions régulières contournable (la défense principale reste l’encapsulation des données et les contrôles du code), évaluation par mots-clés à compléter par un LLM-juge.',
+      en: 'On 14 evaluation cases (including injections and a booby-trapped document): 13/14 correct answers (93%), routing 14/14, average latency 5.2 s. The remaining failure was a false negative of the criterion (“US $” instead of “USD”). Reviewing the answers, I also found a false positive (a 45-day return wrongly described as possible): fixed by having code compute the number of days. Known limits: simulated customer authentication, regex-based injection detection that can be bypassed (the main defence is data encapsulation and code-level checks), keyword-based evaluation to be complemented by an LLM judge.'
+    },
+    technologies: ['Python', 'OpenAI API', 'MCP (Model Context Protocol)', 'RAG', 'Chroma', 'FastAPI', 'SQLite', 'Claude Code'],
+    tags: ['ai', 'llm', 'rag', 'mcp'],
+    images: [
+      { src: img('assistant-sav-ia-ecommerce/hybrid-answer.webp'), alt: 'Assistant SAV IA : réponse hybride RAG + MCP avec remboursement calculé, conversion en ariary et sources citées' },
+      { src: img('assistant-sav-ia-ecommerce/steps-live.webp'), alt: 'Agent IA e-commerce : étapes affichées en direct (routage, lecture de la commande via MCP, analyse)' },
+      { src: img('assistant-sav-ia-ecommerce/admin.webp'), alt: 'Administration de la base de connaissances RAG : documents indexés et nombre de passages' },
+      { src: img('assistant-sav-ia-ecommerce/mobile-rag.webp'), alt: 'Chatbot SAV sur mobile : réponse RAG sur le délai de retour avec la politique citée' }
+    ],
+    github: 'https://github.com/ANDRIANANTENAINA001Angelo/varotra-sav',
+    demo: 'https://agent-varotra.andrianantenaina-angelo.site/chat',
+    featured: true,
+    year: '2026',
+    status: 'live',
+    metrics: [
+      { label: { fr: 'Réponses correctes', en: 'Correct answers' }, value: '13/14' },
+      { label: { fr: 'Routage conforme', en: 'Routing accuracy' }, value: '14/14' },
+      { label: { fr: 'Latence moyenne', en: 'Average latency' }, value: { fr: '5,2 s', en: '5.2 s' } }
+    ]
+  },
   {
     id: 'goalpay',
     slug: 'goalpay',
@@ -222,6 +274,10 @@ export const projects: Project[] = [
     ]
   }
 ]
+
+export function metricValue(value: string | { fr: string; en: string }, lang: 'fr' | 'en'): string {
+  return typeof value === 'string' ? value : value[lang]
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find(p => p.slug === slug)

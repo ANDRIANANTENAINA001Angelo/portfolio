@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useLang } from '@/composables/useLang'
-import { getProjectUrl, type Project } from '@/data/projects'
+import { getProjectUrl, metricValue, type Project } from '@/data/projects'
 
 const props = defineProps<{
   project: Project
@@ -91,7 +91,7 @@ const onImgError = (e: Event) => {
 
         <div v-if="project.metrics?.length && !compact" class="card-metrics">
           <div v-for="(m, i) in project.metrics.slice(0, 3)" :key="i" class="metric">
-            <span class="metric-value">{{ m.value }}</span>
+            <span class="metric-value">{{ metricValue(m.value, lang) }}</span>
             <span class="metric-label">{{ m.label[lang] }}</span>
           </div>
         </div>

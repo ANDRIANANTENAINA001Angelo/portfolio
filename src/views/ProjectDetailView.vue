@@ -3,7 +3,7 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
 import { useSeo } from '@/composables/useSeo'
-import { getProjectBySlug, type Project } from '@/data/projects'
+import { getProjectBySlug, metricValue, type Project } from '@/data/projects'
 import { services } from '@/data/services'
 import { homePath, projectPath, servicePath } from '@/i18n'
 import { breadcrumbSchema, projectSchema } from '@/seo/schema'
@@ -114,7 +114,7 @@ const onImgError = (e: Event) => {
 
         <div v-if="project.metrics?.length" class="detail-metrics">
           <div v-for="(m, i) in project.metrics" :key="i" class="metric">
-            <span class="metric-value">{{ m.value }}</span>
+            <span class="metric-value">{{ metricValue(m.value, lang) }}</span>
             <span class="metric-label">{{ m.label[lang] }}</span>
           </div>
         </div>
