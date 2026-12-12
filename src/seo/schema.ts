@@ -170,11 +170,12 @@ export function serviceSchema(service: Service, lang: Lang) {
         name: o.name[lang],
         description: o.description[lang],
         priceSpecification: {
-          '@type': o.unit === 'month' ? 'UnitPriceSpecification' : 'PriceSpecification',
+          '@type': o.unit === 'project' ? 'PriceSpecification' : 'UnitPriceSpecification',
           priceCurrency: 'EUR',
           minPrice: o.priceMin,
           maxPrice: o.priceMax,
-          ...(o.unit === 'month' ? { unitCode: 'MON', unitText: lang === 'fr' ? 'mois' : 'month' } : {})
+          ...(o.unit === 'month' ? { unitCode: 'MON', unitText: lang === 'fr' ? 'mois' : 'month' } : {}),
+          ...(o.unit === 'day' ? { unitCode: 'DAY', unitText: lang === 'fr' ? 'jour' : 'day' } : {})
         }
       }))
     }

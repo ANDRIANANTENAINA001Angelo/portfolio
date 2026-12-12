@@ -26,6 +26,11 @@ const relatedServices = (found?.relatedServices ?? [])
   .map(getServiceById)
   .filter((s): s is Service => Boolean(s))
 
+// Service-specific process when defined, generic process otherwise
+const processSteps = found?.process
+  ? found.process.map(step => ({ title: step.title[l], text: step.text[l] }))
+  : t.value.services.process
+
 const crumbs = found
   ? [
       { name: t.value.services.breadcrumbHome, path: homePath(l) },
@@ -79,6 +84,13 @@ if (found) {
         </section>
       </div>
 
+      <section v-if="service.deliverables" class="sp-block">
+        <h2>{{ t.services.deliverablesTitle }}</h2>
+        <ul class="sp-list">
+          <li v-for="item in service.deliverables[lang]" :key="item">{{ item }}</li>
+        </ul>
+      </section>
+
       <section class="sp-block">
         <h2>{{ t.services.offersTitle }}</h2>
         <div class="sp-offers">
@@ -94,14 +106,29 @@ if (found) {
         <p class="sp-note">{{ t.services.priceNote }}</p>
       </section>
 
+      <section v-if="service.agencySection" id="agences" class="sp-block sp-agency card">
+        <h2>{{ service.agencySection.title[lang] }}</h2>
+        <p>{{ service.agencySection.intro[lang] }}</p>
+        <ul class="sp-list">
+          <li v-for="item in service.agencySection.points[lang]" :key="item">{{ item }}</li>
+        </ul>
+      </section>
+
       <section class="sp-block">
         <h2>{{ t.services.processTitle }}</h2>
         <ol class="sp-process">
-          <li v-for="step in t.services.process" :key="step.title">
+          <li v-for="step in processSteps" :key="step.title">
             <strong>{{ step.title }}</strong>
             <span>{{ step.text }}</span>
           </li>
         </ol>
+      </section>
+
+      <section v-if="service.stack" class="sp-block">
+        <h2>{{ t.services.stackTitle }}</h2>
+        <div class="sp-stack">
+          <span v-for="tech in service.stack" :key="tech" class="tag tag-primary">{{ tech }}</span>
+        </div>
       </section>
 
       <section v-if="relatedProjects.length" class="sp-block">
@@ -312,6 +339,24 @@ if (found) {
   margin-top: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+.sp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sp-agency {
+  padding: 1.75rem 2rem;
+  border-left: 4px solid var(--primary);
+}
+
+.sp-agency > p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  max-width: 760px;
 }
 
 .sp-cta {

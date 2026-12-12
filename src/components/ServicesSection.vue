@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useLang } from '@/composables/useLang'
-import { services, startingPrice, formatPrice } from '@/data/services'
+import { services, startingPrice, formatPrice, unitSuffix } from '@/data/services'
 import { servicePath, servicesPath } from '@/i18n'
 
 const { t, lang, lp } = useLang()
 
 const fromPrice = (s: (typeof services)[number]) => {
   const offer = startingPrice(s)
-  const suffix = offer.unit === 'month' ? (lang.value === 'fr' ? ' / mois' : ' / month') : ''
+  const suffix = unitSuffix(offer, lang.value)
   return `${formatPrice(offer.priceMin, lang.value)}${suffix}`
 }
 </script>
@@ -21,7 +21,12 @@ const fromPrice = (s: (typeof services)[number]) => {
       </div>
 
       <div class="services-grid">
-        <article v-for="service in services" :key="service.id" class="service-card">
+        <article
+          v-for="(service, i) in services"
+          :key="service.id"
+          class="service-card"
+          :class="{ 'service-card--featured': i === 0 }"
+        >
           <h3 class="service-title">
             <router-link :to="servicePath(service, lang)">{{ service.title[lang] }}</router-link>
           </h3>
@@ -63,9 +68,29 @@ const fromPrice = (s: (typeof services)[number]) => {
   padding: 1.5rem 1.5rem 1.75rem;
   gap: 0.75rem;
   border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 
-.service-card:first-child {
+/* Main offer: full-width first row */
+.service-card--featured {
+  grid-column: 1 / -1;
+  border-left: none;
+  border-top: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.service-card--featured .service-title {
+  font-size: 1.5rem;
+}
+
+.service-card--featured .service-offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+
+.service-card:nth-child(4n + 2) {
   border-left: none;
   padding-left: 0;
 }
@@ -74,12 +99,13 @@ const fromPrice = (s: (typeof services)[number]) => {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .service-card:nth-child(odd) {
+  .service-card:nth-child(4n + 2) {
+    border-left: 1px solid var(--border);
+    padding-left: 1.5rem;
+  }
+  .service-card:nth-child(even) {
     border-left: none;
     padding-left: 0;
-  }
-  .service-card:nth-child(n + 3) {
-    border-top: 1px solid var(--border);
   }
 }
 
@@ -87,13 +113,14 @@ const fromPrice = (s: (typeof services)[number]) => {
   .services-grid {
     grid-template-columns: 1fr;
   }
-  .service-card {
+  .service-card,
+  .service-card:nth-child(4n + 2) {
     border-left: none;
     padding-left: 0;
     padding-right: 0;
   }
-  .service-card + .service-card {
-    border-top: 1px solid var(--border);
+  .service-card--featured .service-offers {
+    grid-template-columns: 1fr;
   }
 }
 

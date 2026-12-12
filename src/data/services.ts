@@ -10,14 +10,26 @@ export interface ServiceOffer {
   description: L
   priceMin: number
   priceMax: number
-  /** 'project' = one-off price, 'month' = monthly retainer */
-  unit: 'project' | 'month'
+  /** 'project' = one-off price, 'month' = monthly retainer, 'day' = daily rate */
+  unit: 'project' | 'month' | 'day'
   timeline?: L
 }
 
 export interface ServiceFaq {
   q: L
   a: L
+}
+
+export interface ServiceStep {
+  title: L
+  text: L
+}
+
+/** Optional block for agencies (subcontracting, white label), rendered on the service page */
+export interface AgencySection {
+  title: L
+  intro: L
+  points: L<string[]>
 }
 
 export interface Service {
@@ -36,12 +48,238 @@ export interface Service {
   problems: L<string[]>
   offers: ServiceOffer[]
   faq: ServiceFaq[]
+  /** What the client receives (optional, rendered before the offers) */
+  deliverables?: L<string[]>
+  /** Service-specific process; falls back to the generic process from content.ts */
+  process?: ServiceStep[]
+  /** Main tools and technologies (optional) */
+  stack?: string[]
+  agencySection?: AgencySection
   relatedProjects: string[]
   relatedServices: string[]
   keywords: L
 }
 
 export const services: Service[] = [
+  {
+    id: 'ai-agents-rag-mcp',
+    slug: { fr: 'developpement-agents-ia-rag-mcp', en: 'ai-agent-rag-mcp-development' },
+    title: { fr: 'Agents IA, RAG & MCP', en: 'AI agents, RAG & MCP' },
+    seoTitle: {
+      fr: 'Développeur agents IA, RAG & MCP freelance',
+      en: 'Freelance AI agent, RAG & MCP developer'
+    },
+    metaDescription: {
+      fr: 'Développement d’agents IA, d’assistants RAG et d’intégrations MCP, de la preuve de concept à la production. Sous-traitance et marque blanche pour agences.',
+      en: 'AI agents, RAG assistants and MCP integrations, from proof of concept to production. Subcontracting and white-label work for agencies.'
+    },
+    summary: {
+      fr: 'Je conçois et développe des agents IA qui répondent à partir de vos documents (RAG) et agissent dans vos outils via le Model Context Protocol (MCP) : assistant SAV, assistant interne, recherche documentaire, agent qui lit et met à jour vos données. Chaque projet est évalué sur de vrais cas avant la mise en production. Je travaille en direct pour des entreprises ou en sous-traitance, en marque blanche, pour des agences. Basé à Madagascar (UTC+3), en français ou en anglais. Comptez 1 000 à 2 500 € pour une preuve de concept, 2 000 à 5 000 € pour un assistant RAG et 4 000 à 10 000 € pour un agent avec outils MCP en production.',
+      en: 'I design and build AI agents that answer from your documents (RAG) and act in your tools through the Model Context Protocol (MCP): customer support assistant, internal assistant, document search, an agent that reads and updates your data. Every project is evaluated on real cases before going to production. I work directly for companies or as a white-label subcontractor for agencies. Based in Madagascar (UTC+3), in English or French. Expect €1,000 to €2,500 for a proof of concept, €2,000 to €5,000 for a RAG assistant and €4,000 to €10,000 for an agent with MCP tools in production.'
+    },
+    tagline: {
+      fr: 'Des agents IA qui citent leurs sources, agissent dans vos outils et sont évalués avant d’être livrés.',
+      en: 'AI agents that cite their sources, act in your tools and are evaluated before delivery.'
+    },
+    forWho: {
+      fr: [
+        'Agences web et studios qui vendent de l’IA à leurs clients et cherchent un développeur IA en renfort',
+        'Entreprises qui veulent un assistant fiable sur leurs documents et leurs données',
+        'Porteurs de projet qui veulent tester une idée d’agent IA avec un vrai prototype'
+      ],
+      en: [
+        'Web agencies and studios selling AI to their clients and looking for an AI developer to back them up',
+        'Companies that want a reliable assistant on their documents and data',
+        'Founders who want to test an AI agent idea with a real prototype'
+      ]
+    },
+    problems: {
+      fr: [
+        'Votre chatbot répond avec assurance… et invente quand l’information n’est pas dans vos documents.',
+        'L’IA doit consulter des commandes, des tickets ou un CRM, mais sans accès incontrôlé à vos données.',
+        'Un client vous demande un agent IA et votre équipe n’a ni le temps ni l’expérience pour le livrer.'
+      ],
+      en: [
+        'Your chatbot answers confidently… and makes things up when the information is not in your documents.',
+        'The AI needs to look up orders, tickets or a CRM, but without uncontrolled access to your data.',
+        'A client asks you for an AI agent and your team has neither the time nor the experience to deliver it.'
+      ]
+    },
+    deliverables: {
+      fr: [
+        'Un agent ou un assistant en ligne (API, interface de chat ou intégration dans votre outil)',
+        'Une base de connaissances indexée, avec ajout et retrait de documents',
+        'Des outils MCP séparés par niveau de privilège, avec confirmation humaine avant toute écriture',
+        'Un jeu d’évaluation (questions types, cas pièges, injections) et son rapport',
+        'Des journaux de chaque appel d’outil, la documentation et le code sur votre dépôt'
+      ],
+      en: [
+        'An agent or assistant online (API, chat interface or integration in your tool)',
+        'An indexed knowledge base, with document upload and removal',
+        'MCP tools split by privilege level, with human confirmation before any write',
+        'An evaluation set (typical questions, edge cases, injections) and its report',
+        'Logs of every tool call, documentation and code on your repository'
+      ]
+    },
+    process: [
+      {
+        title: { fr: 'Cadrage', en: 'Scoping' },
+        text: {
+          fr: 'Cas d’usage, sources de données, outils à connecter, risques et critères de réussite fixés par écrit.',
+          en: 'Use case, data sources, tools to connect, risks and success criteria agreed in writing.'
+        }
+      },
+      {
+        title: { fr: 'Prototype', en: 'Prototype' },
+        text: {
+          fr: 'Une première version testable rapidement sur vos vrais documents et vos vraies questions.',
+          en: 'A first version you can test quickly on your real documents and questions.'
+        }
+      },
+      {
+        title: { fr: 'Évaluation', en: 'Evaluation' },
+        text: {
+          fr: 'Jeu de questions avec réponses attendues, cas hors sujet et tentatives d’injection ; on mesure avant de déployer.',
+          en: 'A question set with expected answers, off-topic cases and injection attempts; we measure before deploying.'
+        }
+      },
+      {
+        title: { fr: 'Mise en production', en: 'Production' },
+        text: {
+          fr: 'Déploiement sur votre hébergement, limites d’usage, journalisation, documentation et accès remis à votre nom.',
+          en: 'Deployment on your hosting, usage limits, logging, documentation and access handed over in your name.'
+        }
+      },
+      {
+        title: { fr: 'Suivi', en: 'Follow-up' },
+        text: {
+          fr: 'Relecture des conversations réelles, ajout de documents, ajustement des consignes et nouvelles évaluations.',
+          en: 'Review of real conversations, new documents, prompt adjustments and new evaluation runs.'
+        }
+      }
+    ],
+    stack: ['OpenAI API', 'Claude (Anthropic)', 'MCP (Model Context Protocol)', 'RAG : Chroma, pgvector', 'FastAPI', 'Laravel', 'n8n', 'Python'],
+    offers: [
+      {
+        name: { fr: 'Prototype / preuve de concept', en: 'Prototype / proof of concept' },
+        description: {
+          fr: 'Un agent ou un assistant testable sur un périmètre réduit, pour valider l’idée, la qualité des réponses et le coût avant d’investir davantage.',
+          en: 'An agent or assistant you can test on a narrow scope, to validate the idea, answer quality and cost before investing further.'
+        },
+        priceMin: 1000,
+        priceMax: 2500,
+        unit: 'project',
+        timeline: { fr: '1 à 2 semaines', en: '1 to 2 weeks' }
+      },
+      {
+        name: { fr: 'Assistant RAG sur vos documents', en: 'RAG assistant on your documents' },
+        description: {
+          fr: 'Assistant qui répond à partir de vos documents (PDF, pages, FAQ) en citant ses sources, et qui dit « je ne sais pas » quand l’information manque. Interface d’administration de la base de connaissances incluse.',
+          en: 'Assistant that answers from your documents (PDFs, pages, FAQs) with cited sources, and says “I don’t know” when the information is missing. Knowledge-base admin included.'
+        },
+        priceMin: 2000,
+        priceMax: 5000,
+        unit: 'project',
+        timeline: { fr: '2 à 4 semaines', en: '2 to 4 weeks' }
+      },
+      {
+        name: { fr: 'Agent IA avec outils MCP en production', en: 'AI agent with MCP tools in production' },
+        description: {
+          fr: 'Agent qui combine RAG et actions dans vos systèmes (commandes, tickets, CRM, calculs) via des serveurs MCP, avec routage, validation des appels, confirmation humaine et évaluation automatique.',
+          en: 'Agent combining RAG and actions in your systems (orders, tickets, CRM, calculations) through MCP servers, with routing, call validation, human confirmation and automated evaluation.'
+        },
+        priceMin: 4000,
+        priceMax: 10000,
+        unit: 'project',
+        timeline: { fr: '4 à 8 semaines', en: '4 to 8 weeks' }
+      },
+      {
+        name: { fr: 'Renfort pour agences / marque blanche', en: 'Agency support / white label' },
+        description: {
+          fr: 'Je rejoins votre équipe sur un projet IA client, dans vos outils et sous votre marque : développement, revue de code, évaluation. Au jour ou au forfait.',
+          en: 'I join your team on a client AI project, in your tools and under your brand: development, code review, evaluation. Daily rate or fixed price.'
+        },
+        priceMin: 250,
+        priceMax: 400,
+        unit: 'day'
+      }
+    ],
+    agencySection: {
+      title: { fr: 'Vous êtes une agence ?', en: 'Are you an agency?' },
+      intro: {
+        fr: 'Vous avez vendu un projet d’agent IA ou d’assistant RAG à un client, ou vous voulez en proposer sans recruter ? Je travaille en sous-traitance, discrètement, comme un membre de votre équipe.',
+        en: 'You have sold an AI agent or RAG assistant project to a client, or want to offer one without hiring? I work as a subcontractor, discreetly, as a member of your team.'
+      },
+      points: {
+        fr: [
+          'Marque blanche : livrables, documentation et démos à votre nom ; je n’entre en contact avec votre client que si vous le souhaitez.',
+          'Accord de confidentialité (NDA) signé avant le premier échange technique si vous le demandez.',
+          'Travail dans vos outils : votre dépôt Git, vos tickets Jira ou Linear, votre Slack, vos conventions de code.',
+          'Communication en français ou en anglais, écrite et régulière, adaptée au travail asynchrone.',
+          'Fuseau UTC+3 : 1 à 2 heures d’écart avec l’Europe, des plages communes chaque jour ouvré.',
+          'Au jour pour un renfort, ou au forfait pour un projet cadré.'
+        ],
+        en: [
+          'White label: deliverables, documentation and demos in your name; I only talk to your client if you want me to.',
+          'Non-disclosure agreement (NDA) signed before the first technical exchange if you ask for it.',
+          'Work inside your tools: your Git repository, your Jira or Linear tickets, your Slack, your coding conventions.',
+          'Communication in English or French, written and regular, suited to async work.',
+          'UTC+3 time zone: 1 to 2 hours from Europe, overlapping hours every working day.',
+          'Daily rate for team support, or a fixed price for a scoped project.'
+        ]
+      }
+    },
+    faq: [
+      {
+        q: { fr: 'Quelle différence entre un chatbot et un agent IA ?', en: 'What is the difference between a chatbot and an AI agent?' },
+        a: {
+          fr: 'Un chatbot répond à partir de ce qu’il sait. Un agent IA choisit des outils pour obtenir l’information ou agir : chercher dans vos documents, lire une commande, calculer un remboursement, ouvrir un ticket. Le code contrôle chaque appel d’outil, et les actions sensibles demandent une confirmation.',
+          en: 'A chatbot answers from what it knows. An AI agent picks tools to get information or act: search your documents, read an order, compute a refund, open a ticket. Code checks every tool call, and sensitive actions require confirmation.'
+        }
+      },
+      {
+        q: { fr: 'Qu’est-ce que le MCP et pourquoi l’utiliser ?', en: 'What is MCP and why use it?' },
+        a: {
+          fr: 'Le Model Context Protocol est un standard ouvert pour exposer des outils et des données à un modèle d’IA. Vos outils deviennent des serveurs MCP réutilisables par n’importe quel client compatible, et chaque serveur peut avoir ses propres droits : un serveur qui lit les commandes n’a pas besoin d’accéder aux paiements.',
+          en: 'The Model Context Protocol is an open standard for exposing tools and data to an AI model. Your tools become MCP servers any compatible client can reuse, and each server can have its own permissions: a server that reads orders does not need access to payments.'
+        }
+      },
+      {
+        q: { fr: 'Comment évitez-vous que l’assistant invente des réponses ?', en: 'How do you stop the assistant from making things up?' },
+        a: {
+          fr: 'Plusieurs garde-fous : un seuil de pertinence calibré sous lequel l’assistant dit qu’il ne sait pas, des sources citées, des montants et des dates calculés par le code et jamais par le modèle, et un jeu d’évaluation relancé à chaque changement important.',
+          en: 'Several safeguards: a calibrated relevance threshold below which the assistant says it does not know, cited sources, amounts and dates computed by code and never by the model, and an evaluation set re-run after every significant change.'
+        }
+      },
+      {
+        q: { fr: 'Mes données sont-elles envoyées au fournisseur du modèle ?', en: 'Is my data sent to the model provider?' },
+        a: {
+          fr: 'Seuls les passages utiles à la question sont envoyés au modèle. Les embeddings peuvent être calculés localement, sans envoyer vos documents à un service externe. Le choix du modèle (OpenAI, Claude, ou un modèle open source auto-hébergé) se fait selon vos contraintes de confidentialité, et les comptes restent à votre nom.',
+          en: 'Only the passages relevant to the question are sent to the model. Embeddings can be computed locally, without sending your documents to an external service. The model (OpenAI, Claude, or a self-hosted open-source model) is chosen according to your confidentiality constraints, and accounts stay in your name.'
+        }
+      },
+      {
+        q: { fr: 'Travaillez-vous en marque blanche pour des agences ?', en: 'Do you work white-label for agencies?' },
+        a: {
+          fr: 'Oui. Je livre sous votre marque, dans vos outils (Git, Jira ou Linear, Slack), avec un accord de confidentialité si besoin. Vous gardez la relation avec votre client.',
+          en: 'Yes. I deliver under your brand, inside your tools (Git, Jira or Linear, Slack), under an NDA if needed. You keep the relationship with your client.'
+        }
+      },
+      {
+        q: { fr: 'Utilisez-vous l’IA pour développer ?', en: 'Do you use AI to write code?' },
+        a: {
+          fr: 'Oui. Je conçois l’architecture et les spécifications moi-même, puis j’utilise Claude Code pour accélérer l’implémentation. Chaque étape est relue, testée et évaluée avant d’être livrée.',
+          en: 'Yes. I design the architecture and specifications myself, then use Claude Code to speed up implementation. Every step is reviewed, tested and evaluated before delivery.'
+        }
+      }
+    ],
+    relatedProjects: ['assistant-sav-ia-ecommerce', 'ai-photo-album', 'hebreu-whisper'],
+    relatedServices: ['automation-ai-agents', 'web-saas-development'],
+    keywords: {
+      fr: 'développeur agents IA freelance, développement agent IA, assistant RAG, MCP Model Context Protocol, sous-traitance IA agence, marque blanche IA, développeur IA freelance Madagascar',
+      en: 'freelance AI agent developer, AI agent development, RAG assistant, MCP Model Context Protocol, AI subcontracting for agencies, white-label AI development, freelance AI developer Madagascar'
+    }
+  },
   {
     id: 'automation-ai-agents',
     slug: { fr: 'automatisation-n8n-agents-ia', en: 'n8n-automation-ai-agents' },
@@ -455,6 +693,13 @@ export function getServiceById(id: string): Service | undefined {
 }
 
 /** Offers are listed by importance: the first one is the service's main entry price. */
+/** Unit suffix for a "from" price (cards) */
+export function unitSuffix(offer: ServiceOffer, lang: keyof L): string {
+  if (offer.unit === 'month') return lang === 'fr' ? ' / mois' : ' / month'
+  if (offer.unit === 'day') return lang === 'fr' ? ' / jour' : ' / day'
+  return ''
+}
+
 export function startingPrice(service: Service): ServiceOffer {
   return service.offers[0]
 }
@@ -468,5 +713,6 @@ export function formatPrice(value: number, lang: keyof L): string {
 export function formatOfferPrice(offer: ServiceOffer, lang: keyof L): string {
   const range = `${formatPrice(offer.priceMin, lang)} – ${formatPrice(offer.priceMax, lang)}`
   if (offer.unit === 'month') return lang === 'fr' ? `${range} / mois` : `${range} / month`
+  if (offer.unit === 'day') return lang === 'fr' ? `${range} / jour` : `${range} / day`
   return range
 }
