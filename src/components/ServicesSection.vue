@@ -2,6 +2,7 @@
 import { useLang } from '@/composables/useLang'
 import { services, startingPrice, formatPrice, unitSuffix } from '@/data/services'
 import { servicePath, servicesPath } from '@/i18n'
+import RichText from '@/components/RichText.vue'
 
 const { t, lang, lp } = useLang()
 
@@ -44,6 +45,8 @@ const fromPrice = (s: (typeof services)[number]) => {
         </article>
       </div>
 
+      <p class="services-agency"><RichText :text="t.services.agencyNote" /></p>
+
       <div class="services-links">
         <router-link :to="servicesPath(lang)" class="services-all">{{ t.services.allServices }}</router-link>
         <a :href="lp('/#faq')" class="services-faq-link">
@@ -55,6 +58,13 @@ const fromPrice = (s: (typeof services)[number]) => {
 </template>
 
 <style scoped>
+.services-agency {
+  margin-top: 1.75rem;
+  max-width: 760px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

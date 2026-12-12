@@ -68,6 +68,8 @@ if (found) {
           <p class="sp-summary-label">{{ t.services.summaryLabel }}</p>
           <p>{{ service.summary[lang] }}</p>
         </div>
+        <p v-if="service.note" class="sp-note-link"><RichText :text="service.note[lang]" /></p>
+        <p class="sp-note-link"><RichText :text="t.services.agencyNote" /></p>
       </header>
 
       <div class="sp-columns">
@@ -338,6 +340,13 @@ if (found) {
 
 .sp-faq details p {
   margin-top: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.sp-note-link {
+  margin-top: 1rem;
+  max-width: 760px;
   color: var(--text-secondary);
   line-height: 1.6;
 }

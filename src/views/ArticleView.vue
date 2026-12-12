@@ -94,6 +94,8 @@ if (found) {
         </div>
       </section>
 
+      <p class="ar-agency"><RichText :text="t.services.agencyNote" /></p>
+
       <aside v-if="relatedServices.length" class="ar-related card">
         <p class="ar-related-label">{{ t.resources.relatedService }}</p>
         <div v-for="s in relatedServices" :key="s.id">
@@ -175,6 +177,12 @@ if (found) {
   gap: 0.55rem;
   color: var(--text-secondary);
   line-height: 1.65;
+}
+
+.ar-agency {
+  margin: 2rem 0 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .ar-faq {

@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { useLang } from '@/composables/useLang'
+import { services } from '@/data/services'
+import { servicePath } from '@/i18n'
 
-const { t, lp } = useLang()
+const { t, lang, lp } = useLang()
+// First service in services.ts is the main offer
+const mainService = services[0]
 </script>
 
 <template>
@@ -21,7 +25,8 @@ const { t, lp } = useLang()
 
         <div class="hero-cta">
           <a :href="lp('/#contact')" class="btn btn-primary">{{ t.hero.ctaPrimary }}</a>
-          <a :href="lp('/#projects')" class="btn btn-secondary">{{ t.hero.ctaSecondary }}</a>
+          <router-link :to="servicePath(mainService, lang)" class="btn btn-secondary">{{ t.hero.ctaService }}</router-link>
+          <a :href="lp('/#projects')" class="btn btn-ghost">{{ t.hero.ctaSecondary }}</a>
         </div>
 
         <div class="hero-stats">

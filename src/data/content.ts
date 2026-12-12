@@ -26,6 +26,7 @@ export const content = {
       subtitle: 'Agents IA, assistants RAG et intégrations MCP, automatisation n8n, développement web et SaaS, data et modèles prédictifs. Je travaille à distance pour des PME, des startups et des agences qui me sous-traitent leurs projets IA.',
       photoAlt: 'Angelo ANDRIANANTENAINA, développeur IA freelance à Madagascar',
       ctaPrimary: 'Discuter d’un projet',
+      ctaService: 'Développement d’agents IA & RAG',
       ctaSecondary: 'Voir les études de cas',
       stats: [
         { value: '100M+', label: 'Ariary traités via GoalPay' },
@@ -43,6 +44,7 @@ export const content = {
       hubTitle: 'Services de développement IA, automatisation et data',
       hubIntro: 'Développeur IA freelance basé à Madagascar, j’accompagne à distance les PME, startups, indépendants et agences : agents IA, RAG et MCP, automatisation n8n, développement web et SaaS, data et modèles prédictifs, contenu marketing avec l’IA. Les prix sont indicatifs ; le devis final suit un premier échange gratuit de 30 minutes.',
       summaryLabel: 'En bref',
+      agencyNote: 'Agences et studios : je peux intervenir en sous-traitance ou en marque blanche, sous NDA, dans vos outils. Voir la [sous-traitance IA pour agences](service:ai-agents-rag-mcp#agences).',
       forWhoTitle: 'Pour qui ?',
       problemsTitle: 'Les problèmes que je règle',
       deliverablesTitle: 'Ce que je livre',
@@ -244,8 +246,8 @@ export const content = {
           a: 'Vous travaillez en français avec un fuseau horaire proche de l’Europe (UTC+3, 1 à 2 heures d’écart), à des tarifs plus accessibles qu’en Europe, avec un niveau d’exigence de production : GoalPay, que j’ai co-fondé, a traité plus de 100 millions d’Ariary.'
         },
         {
-          q: 'Proposez-vous des automatisations avec n8n et des agents IA ?',
-          a: 'Oui, c’est mon cœur de métier : workflows n8n qui relient vos outils (formulaires, CRM, agenda, email, facturation) et agents IA qui qualifient vos prospects, prennent des rendez-vous, relancent et répondent à vos clients, avec validation humaine sur les actions sensibles.'
+          q: 'Proposez-vous des automatisations n8n et des agents IA ?',
+          a: 'Oui. Pour relier vos outils (formulaires, CRM, agenda, email, facturation), je réalise des [automatisations n8n avec étapes IA](service:automation-ai-agents) : tri des demandes, relances, prise de rendez-vous, avec validation humaine sur les actions sensibles. Pour un agent sur mesure qui s’appuie sur vos documents ou agit dans vos systèmes, voir le [développement d’agents IA, RAG et MCP](service:ai-agents-rag-mcp).'
         },
         {
           q: 'Utilisez-vous l’IA pour développer ?',
@@ -299,6 +301,7 @@ export const content = {
       subtitle: 'AI agents, RAG assistants and MCP integrations, n8n automation, web and SaaS development, data and predictive models. I work remotely with SMEs, startups and agencies that subcontract their AI projects to me.',
       photoAlt: 'Angelo ANDRIANANTENAINA, freelance AI developer in Madagascar',
       ctaPrimary: 'Discuss a project',
+      ctaService: 'AI agent & RAG development',
       ctaSecondary: 'View case studies',
       stats: [
         { value: '100M+', label: 'Ariary processed via GoalPay' },
@@ -316,6 +319,7 @@ export const content = {
       hubTitle: 'AI development, automation and data services',
       hubIntro: 'Freelance AI developer based in Madagascar, I work remotely with SMEs, startups, freelancers and agencies: AI agents, RAG and MCP, n8n automation, web and SaaS development, data and predictive models, AI-powered content marketing. Prices are indicative; the final quote follows a free 30-minute call.',
       summaryLabel: 'In short',
+      agencyNote: 'Agencies and studios: I can work as a subcontractor or white label, under NDA, inside your tools. See [AI subcontracting for agencies](service:ai-agents-rag-mcp#agences).',
       forWhoTitle: 'Who is it for?',
       problemsTitle: 'Problems I solve',
       deliverablesTitle: 'What you get',
@@ -518,7 +522,7 @@ export const content = {
         },
         {
           q: 'Do you build n8n automations and AI agents?',
-          a: 'Yes, it is my core work: n8n workflows connecting your tools (forms, CRM, calendar, email, invoicing) and AI agents that qualify leads, book meetings, follow up and answer customers, with human approval for sensitive actions.'
+          a: 'Yes. To connect your tools (forms, CRM, calendar, email, invoicing), I build [n8n automations with AI steps](service:automation-ai-agents): request sorting, follow-ups, meeting booking, with human approval for sensitive actions. For a custom agent grounded in your documents or acting in your systems, see [AI agent, RAG and MCP development](service:ai-agents-rag-mcp).'
         },
         {
           q: 'Do you use AI to write code?',

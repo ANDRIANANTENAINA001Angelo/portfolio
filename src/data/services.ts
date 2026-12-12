@@ -55,6 +55,8 @@ export interface Service {
   /** Main tools and technologies (optional) */
   stack?: string[]
   agencySection?: AgencySection
+  /** Short cross-link paragraph under the summary (supports inline links, see utils/richText.ts) */
+  note?: L
   relatedProjects: string[]
   relatedServices: string[]
   keywords: L
@@ -283,22 +285,26 @@ export const services: Service[] = [
   {
     id: 'automation-ai-agents',
     slug: { fr: 'automatisation-n8n-agents-ia', en: 'n8n-automation-ai-agents' },
-    title: { fr: 'Automatisation & agents IA', en: 'Automation & AI agents' },
+    title: { fr: 'Automatisation n8n & workflows IA', en: 'n8n Automation & AI Workflows' },
     seoTitle: {
-      fr: 'Freelance automatisation n8n et agents IA',
-      en: 'Freelance n8n automation and AI agents'
+      fr: 'Freelance automatisation n8n et workflows IA',
+      en: 'Freelance n8n automation and AI workflows'
     },
     metaDescription: {
-      fr: 'Développeur IA freelance à Madagascar : automatisation de vos processus avec n8n et agents IA métier (support, prospection, assistant interne). À partir de 800 €, livré en 1 à 5 semaines.',
-      en: 'Freelance AI developer based in Madagascar: business process automation with n8n and custom AI agents (support, sales, internal assistant). From €800, delivered in 1 to 5 weeks.'
+      fr: 'Automatisation n8n freelance depuis Madagascar : workflows qui relient vos outils, avec des étapes IA (tri, extraction, rédaction). À partir de 800 €, livré en 1 à 5 semaines.',
+      en: 'Freelance n8n automation from Madagascar: workflows connecting your tools, with AI steps (sorting, extraction, drafting). From €800, delivered in 1 to 5 weeks.'
     },
     summary: {
-      fr: 'J’automatise les tâches répétitives de votre entreprise avec n8n et je conçois des agents IA qui travaillent dans vos outils : qualification de prospects, prise de rendez-vous, relances, support client, reporting. Basé à Madagascar (UTC+3), je travaille à distance pour des PME et startups francophones. Comptez 800 à 2 500 € pour une automatisation et 1 500 à 4 000 € pour un agent IA, livrés en 1 à 5 semaines.',
-      en: 'I automate your company’s repetitive tasks with n8n and build AI agents that work inside your tools: lead qualification, meeting booking, follow-ups, customer support, reporting. Based in Madagascar (UTC+3), I work remotely with SMEs and startups. Expect €800 to €2,500 for an automation and €1,500 to €4,000 for an AI agent, delivered in 1 to 5 weeks.'
+      fr: 'J’automatise les tâches répétitives de votre entreprise avec n8n : des workflows qui relient vos outils (formulaires, CRM, agenda, email, facturation) et y ajoutent des étapes IA pour trier les demandes, extraire des informations, rédiger des réponses ou qualifier des prospects. Basé à Madagascar (UTC+3), je travaille à distance pour des PME et startups francophones. Comptez 800 à 2 500 € pour une automatisation et 1 500 à 4 000 € pour un workflow avec étapes IA, livrés en 1 à 5 semaines.',
+      en: 'I automate your company’s repetitive tasks with n8n: workflows connecting your tools (forms, CRM, calendar, email, invoicing) with AI steps that sort requests, extract information, draft replies or qualify leads. Based in Madagascar (UTC+3), I work remotely with SMEs and startups. Expect €800 to €2,500 for an automation and €1,500 to €4,000 for a workflow with AI steps, delivered in 1 to 5 weeks.'
     },
     tagline: {
-      fr: 'Vos processus tournent seuls, vos agents IA traitent leads, rendez-vous et support.',
-      en: 'Your processes run on their own, your AI agents handle leads, meetings and support.'
+      fr: 'Vos processus tournent seuls : leads, relances, devis et reporting passent par n8n.',
+      en: 'Your processes run on their own: leads, follow-ups, quotes and reporting go through n8n.'
+    },
+    note: {
+      fr: 'Besoin d’un agent sur mesure qui s’appuie sur vos documents (RAG) ou agit dans vos systèmes via MCP ? Voir le service [développement d’agents IA, RAG & MCP](service:ai-agents-rag-mcp).',
+      en: 'Need a custom agent grounded in your documents (RAG) or acting in your systems through MCP? See [AI agent, RAG & MCP development](service:ai-agents-rag-mcp).'
     },
     forWho: {
       fr: [
@@ -337,10 +343,10 @@ export const services: Service[] = [
         timeline: { fr: '1 à 3 semaines', en: '1 to 3 weeks' }
       },
       {
-        name: { fr: 'Agent IA métier', en: 'Custom AI agent' },
+        name: { fr: 'Workflow n8n avec étapes IA', en: 'n8n workflow with AI steps' },
         description: {
-          fr: 'Agent IA branché sur vos documents et vos outils : support client, qualification de prospects, assistant interne. Réponses sourcées, actions tracées, validation humaine sur les actions sensibles.',
-          en: 'AI agent connected to your documents and tools: customer support, lead qualification, internal assistant. Sourced answers, logged actions, human approval for sensitive actions.'
+          fr: 'Workflow n8n où un modèle IA trie, résume, extrait ou rédige : qualification de prospects, réponses support préparées, prise de rendez-vous. Actions tracées, validation humaine sur les envois sensibles.',
+          en: 'n8n workflow where an AI model sorts, summarises, extracts or drafts: lead qualification, prepared support replies, meeting booking. Logged actions, human approval for sensitive sends.'
         },
         priceMin: 1500,
         priceMax: 4000,
@@ -367,10 +373,10 @@ export const services: Service[] = [
         }
       },
       {
-        q: { fr: 'Un agent IA peut-il faire des erreurs ?', en: 'Can an AI agent make mistakes?' },
+        q: { fr: 'Une étape IA peut-elle se tromper ?', en: 'Can an AI step make mistakes?' },
         a: {
-          fr: 'Oui, c’est pourquoi l’agent décide et rédige, mais les actions sont exécutées par des workflows contrôlés. Chaque action est journalisée, et les envois sensibles peuvent passer par une validation humaine.',
-          en: 'Yes, which is why the agent decides and drafts while actions are executed by controlled workflows. Every action is logged, and sensitive sends can require human approval.'
+          fr: 'Oui, c’est pourquoi le modèle propose et rédige, mais les actions sont exécutées par des workflows contrôlés. Chaque action est journalisée, et les envois sensibles peuvent passer par une validation humaine.',
+          en: 'Yes, which is why the model suggests and drafts while actions are executed by controlled workflows. Every action is logged, and sensitive sends can require human approval.'
         }
       },
       {
@@ -382,10 +388,10 @@ export const services: Service[] = [
       }
     ],
     relatedProjects: ['ai-photo-album', 'goalpay'],
-    relatedServices: ['data-dashboards', 'ai-content-marketing'],
+    relatedServices: ['ai-agents-rag-mcp', 'data-dashboards', 'ai-content-marketing'],
     keywords: {
-      fr: 'freelance n8n, expert automatisation n8n, agent IA, automatisation IA, développeur IA freelance Madagascar',
-      en: 'freelance n8n developer, n8n automation expert, AI agent developer, AI automation, freelance AI developer Madagascar'
+      fr: 'freelance n8n, expert automatisation n8n, workflow IA, automatisation IA, automatisation n8n Madagascar',
+      en: 'freelance n8n developer, n8n automation expert, AI workflow, AI automation, n8n automation Madagascar'
     }
   },
   {
