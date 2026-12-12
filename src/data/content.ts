@@ -1,13 +1,13 @@
-import { LOCATION_LABEL } from '../config'
+import { LOCATION, LOCATION_LABEL } from '../config'
 
 export type Lang = 'fr' | 'en'
 
 export const content = {
   fr: {
     meta: {
-      title: 'Développeur IA freelance à Madagascar — n8n, agents IA & data | Angelo',
-      description: 'Développeur IA freelance basé à Madagascar : automatisation n8n, agents IA, développement web et SaaS, data et contenu marketing IA. Prix affichés, travail à distance en français. Co-fondateur de GoalPay.',
-      keywords: 'développeur IA freelance Madagascar, ingénieur IA, entrepreneur IA, freelance n8n, expert automatisation, agent IA, développeur freelance Madagascar, Angelo ANDRIANANTENAINA'
+      title: 'Développeur IA freelance à Madagascar | Angelo',
+      description: `Développeur IA freelance à ${LOCATION.city} : agents IA, RAG et MCP, automatisation n8n, web et SaaS. Prix affichés, sous-traitance pour agences.`,
+      keywords: 'développeur IA freelance Madagascar, développeur agents IA, RAG, MCP, sous-traitance IA agence, freelance n8n, expert automatisation, agent IA, développeur freelance Madagascar, Angelo ANDRIANANTENAINA'
     },
     nav: {
       home: 'Accueil',
@@ -20,10 +20,11 @@ export const content = {
       contact: 'Contact'
     },
     hero: {
-      badge: 'Entrepreneur & Ingénieur IA · Remote UTC+3',
+      badge: 'Co-fondateur de GoalPay · Remote UTC+3',
       kicker: 'Développeur IA freelance à Madagascar',
       title: 'L’IA au service de vos ambitions.',
-      subtitle: 'Automatisation n8n et agents IA, développement web et SaaS, data et modèles prédictifs, contenu marketing avec l’IA. Co-fondateur de GoalPay, je travaille à distance pour des PME et startups francophones.',
+      subtitle: 'Agents IA, assistants RAG et intégrations MCP, automatisation n8n, développement web et SaaS, data et modèles prédictifs. Je travaille à distance pour des PME, des startups et des agences qui me sous-traitent leurs projets IA.',
+      photoAlt: 'Angelo ANDRIANANTENAINA, développeur IA freelance à Madagascar',
       ctaPrimary: 'Discuter d’un projet',
       ctaSecondary: 'Voir les études de cas',
       stats: [
@@ -65,9 +66,9 @@ export const content = {
     },
     about: {
       title: 'À propos',
-      subtitle: 'Entrepreneur et ingénieur IA : je livre en production, et je raisonne en résultats.',
+      subtitle: 'Développeur IA freelance : je livre en production, et je raisonne en résultats.',
       body: [
-        `Je suis Angelo ANDRIANANTENAINA, entrepreneur et ingénieur IA basé à ${LOCATION_LABEL} (UTC+3, aligné avec l’Europe). Je conçois des produits qui combinent développement logiciel et intelligence artificielle, et je les mets réellement en production.`,
+        `Je suis Angelo ANDRIANANTENAINA, développeur IA freelance basé à ${LOCATION_LABEL} (UTC+3, aligné avec l’Europe). Je conçois des produits qui combinent développement logiciel et intelligence artificielle, et je les mets réellement en production.`,
         'En tant que co-fondateur de GoalPay, j’ai conçu et développé une plateforme FinTech qui a déjà traité plus de 100 millions d’Ariary sur 4 500+ transactions. Cette expérience m’a appris à coder pour le réel : sécurité, performance, observabilité et continuité de service.',
         'Mon Master en Intelligence Artificielle (Gouvernance et Ingénierie des Données, ENI Fianarantsoa) me donne une double compétence : comprendre les modèles de Machine Learning et les rendre utilisables dans de vrais produits (RAG, LLM, MLOps).',
         'Ma façon de travailler : communication claire et régulière (essentielle en remote et en asynchrone), livraisons fréquentes plutôt qu’un grand livrable final, et une documentation technique que vous pouvez relire sans moi.'
@@ -174,17 +175,17 @@ export const content = {
       }
     },
     aboutPage: {
-      metaTitle: 'À propos — Angelo ANDRIANANTENAINA, entrepreneur & ingénieur IA',
-      metaDescription: `Qui est Angelo ANDRIANANTENAINA ? Entrepreneur et ingénieur IA basé à ${LOCATION_LABEL}, co-fondateur de GoalPay. Parcours, spécialités et liens vers tous ses profils.`,
-      role: `Entrepreneur & Ingénieur IA · ${LOCATION_LABEL}`,
+      metaTitle: 'À propos d’Angelo ANDRIANANTENAINA, développeur IA freelance',
+      metaDescription: `Qui est Angelo ANDRIANANTENAINA ? Développeur IA freelance à ${LOCATION.city}, co-fondateur de GoalPay. Parcours, spécialités et liens vers tous ses profils.`,
+      role: `Développeur IA freelance · Co-fondateur de GoalPay · ${LOCATION_LABEL}`,
       answerLabel: 'Qui est Angelo ANDRIANANTENAINA ?',
-      answer: `Angelo ANDRIANANTENAINA est un entrepreneur et ingénieur en intelligence artificielle basé à ${LOCATION_LABEL}. Co-fondateur de la FinTech GoalPay et titulaire d’un Master en Intelligence Artificielle de l’ENI Fianarantsoa, il conçoit des automatisations n8n, des agents IA, des produits data et des SaaS pour des PME, startups et agences, en freelance ou intégré à leurs équipes.`,
-      disambiguation: 'Cette page concerne l’ingénieur IA et co-fondateur de GoalPay, à ne pas confondre avec le footballeur malgache homonyme.',
+      answer: `Angelo ANDRIANANTENAINA est un développeur IA freelance basé à ${LOCATION_LABEL}. Co-fondateur de la FinTech GoalPay et titulaire d’un Master en Intelligence Artificielle de l’ENI Fianarantsoa, il conçoit des agents IA, des assistants RAG, des intégrations MCP, des automatisations n8n, des produits data et des SaaS pour des PME, startups et agences, en freelance ou intégré à leurs équipes.`,
+      disambiguation: 'Cette page concerne le développeur IA freelance et co-fondateur de GoalPay, à ne pas confondre avec le footballeur malgache homonyme.',
       factsTitle: 'En résumé',
       facts: [
-        { label: 'Rôle', value: 'Entrepreneur & Ingénieur IA' },
+        { label: 'Rôle', value: 'Développeur IA freelance' },
         { label: 'Entreprise', value: 'Co-fondateur de GoalPay (FinTech, Madagascar)' },
-        { label: 'Spécialités', value: 'Automatisation n8n, agents IA, data et MLOps, développement SaaS' },
+        { label: 'Spécialités', value: 'Agents IA, RAG et MCP, automatisation n8n, data et MLOps, développement SaaS' },
         { label: 'Formation', value: 'Master en Intelligence Artificielle, ENI Fianarantsoa' },
         { label: 'Basé à', value: `${LOCATION_LABEL} (UTC+3), en remote` },
         { label: 'Langues', value: 'Français, anglais, malagasy' },
@@ -267,9 +268,9 @@ export const content = {
 
   en: {
     meta: {
-      title: 'Freelance AI developer in Madagascar — n8n, AI agents & data | Angelo',
-      description: 'Freelance AI developer based in Madagascar: n8n automation, AI agents, web and SaaS development, data and AI content marketing. Transparent pricing, remote work in English and French. Co-founder of GoalPay.',
-      keywords: 'freelance AI developer Madagascar, AI engineer, AI entrepreneur, freelance n8n developer, automation expert, AI agent developer, Angelo ANDRIANANTENAINA'
+      title: 'Freelance AI Developer in Madagascar | Angelo',
+      description: `Freelance AI developer in ${LOCATION.city}, Madagascar: AI agents, RAG and MCP, n8n automation, web and SaaS. Published prices, agency subcontracting.`,
+      keywords: 'freelance AI developer Madagascar, AI agent developer, RAG, MCP, AI subcontracting for agencies, freelance n8n developer, automation expert, AI agent developer, Angelo ANDRIANANTENAINA'
     },
     nav: {
       home: 'Home',
@@ -282,10 +283,11 @@ export const content = {
       contact: 'Contact'
     },
     hero: {
-      badge: 'Entrepreneur & AI Engineer · Remote UTC+3',
+      badge: 'Co-founder of GoalPay · Remote UTC+3',
       kicker: 'Freelance AI developer in Madagascar',
       title: 'AI that serves your ambitions.',
-      subtitle: 'n8n automation and AI agents, web and SaaS development, data and predictive models, AI-powered content marketing. Co-founder of GoalPay, I work remotely with SMEs and startups.',
+      subtitle: 'AI agents, RAG assistants and MCP integrations, n8n automation, web and SaaS development, data and predictive models. I work remotely with SMEs, startups and agencies that subcontract their AI projects to me.',
+      photoAlt: 'Angelo ANDRIANANTENAINA, freelance AI developer in Madagascar',
       ctaPrimary: 'Discuss a project',
       ctaSecondary: 'View case studies',
       stats: [
@@ -327,9 +329,9 @@ export const content = {
     },
     about: {
       title: 'About',
-      subtitle: 'Entrepreneur and AI engineer: I ship to production and think in business outcomes.',
+      subtitle: 'Freelance AI developer: I ship to production and think in business outcomes.',
       body: [
-        `I am Angelo ANDRIANANTENAINA, an entrepreneur and AI engineer based in ${LOCATION_LABEL} (UTC+3, aligned with Europe). I design products that combine software engineering and artificial intelligence, and I actually ship them to production.`,
+        `I am Angelo ANDRIANANTENAINA, a freelance AI developer based in ${LOCATION_LABEL} (UTC+3, aligned with Europe). I design products that combine software engineering and artificial intelligence, and I actually ship them to production.`,
         'As co-founder of GoalPay, I designed and built a FinTech platform that has already processed more than 100 million Ariary across 4,500+ transactions. This experience taught me to code for the real world: security, performance, observability and service continuity.',
         'My Master’s degree in Artificial Intelligence (Data Governance & Engineering, ENI Fianarantsoa) gives me dual competence: understanding machine learning models and making them usable in real products (RAG, LLM, MLOps).',
         'How I work: clear, frequent communication (essential for remote and async teams), frequent deliveries rather than one big handoff, and documentation you can read without me in the room.'
@@ -436,17 +438,17 @@ export const content = {
       }
     },
     aboutPage: {
-      metaTitle: 'About — Angelo ANDRIANANTENAINA, entrepreneur & AI engineer',
-      metaDescription: `Who is Angelo ANDRIANANTENAINA? Entrepreneur and AI engineer based in ${LOCATION_LABEL}, co-founder of GoalPay. Background, expertise and links to all his profiles.`,
-      role: `Entrepreneur & AI Engineer · ${LOCATION_LABEL}`,
+      metaTitle: 'About Angelo ANDRIANANTENAINA, freelance AI developer',
+      metaDescription: `Who is Angelo ANDRIANANTENAINA? Freelance AI developer in ${LOCATION_LABEL}, co-founder of GoalPay. Background, expertise and links to all his profiles.`,
+      role: `Freelance AI Developer · Co-founder of GoalPay · ${LOCATION_LABEL}`,
       answerLabel: 'Who is Angelo ANDRIANANTENAINA?',
-      answer: `Angelo ANDRIANANTENAINA is an entrepreneur and artificial intelligence engineer based in ${LOCATION_LABEL}. Co-founder of the FinTech GoalPay and holder of a Master’s degree in Artificial Intelligence from ENI Fianarantsoa, he builds n8n automations, AI agents, data products and SaaS for SMEs, startups and agencies, as a freelancer or embedded in their teams.`,
-      disambiguation: 'This page is about the AI engineer and co-founder of GoalPay, not to be confused with the Malagasy footballer of the same name.',
+      answer: `Angelo ANDRIANANTENAINA is a freelance AI developer based in ${LOCATION_LABEL}. Co-founder of the FinTech GoalPay and holder of a Master’s degree in Artificial Intelligence from ENI Fianarantsoa, he builds AI agents, RAG assistants, MCP integrations, n8n automations, data products and SaaS for SMEs, startups and agencies, as a freelancer or embedded in their teams.`,
+      disambiguation: 'This page is about the freelance AI developer and co-founder of GoalPay, not to be confused with the Malagasy footballer of the same name.',
       factsTitle: 'At a glance',
       facts: [
-        { label: 'Role', value: 'Entrepreneur & AI Engineer' },
+        { label: 'Role', value: 'Freelance AI Developer' },
         { label: 'Company', value: 'Co-founder of GoalPay (FinTech, Madagascar)' },
-        { label: 'Expertise', value: 'n8n automation, AI agents, data and MLOps, SaaS development' },
+        { label: 'Expertise', value: 'AI agents, RAG and MCP, n8n automation, data and MLOps, SaaS development' },
         { label: 'Education', value: 'Master’s degree in Artificial Intelligence, ENI Fianarantsoa' },
         { label: 'Based in', value: `${LOCATION_LABEL} (UTC+3), remote` },
         { label: 'Languages', value: 'French, English, Malagasy' },

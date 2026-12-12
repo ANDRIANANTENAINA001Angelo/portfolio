@@ -38,7 +38,7 @@ const { t, lp } = useLang()
             <source srcset="/images/profile.webp" type="image/webp" />
             <img
               src="/images/profile.jpg"
-              alt="Angelo ANDRIANANTENAINA, entrepreneur et ingénieur IA"
+              :alt="t.hero.photoAlt"
               class="photo"
               width="320"
               height="320"

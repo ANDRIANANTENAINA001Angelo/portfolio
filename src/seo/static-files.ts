@@ -2,7 +2,7 @@
  * Build-time generation of sitemap.xml, robots.txt and llms.txt from the same data
  * as the pages, so they never drift. Called from vite.config.ts (Node context).
  */
-import { PROD_URL, SITE_NAME, SOCIAL, PROFILES, GOALPAY, LOCATION_LABEL } from '../config'
+import { PROD_URL, SITE_NAME, SOCIAL, PROFILES, GOALPAY, LOCATION_LABEL, JOB_TITLE, GOALPAY_ROLE } from '../config'
 import { content } from '../data/content'
 import { projects } from '../data/projects'
 import { services, formatOfferPrice } from '../data/services'
@@ -64,9 +64,9 @@ export function robotsTxt(): string {
 export function llmsTxt(): string {
   const fr = content.fr
   const lines: string[] = [
-    `# ${SITE_NAME} — Entrepreneur & Ingénieur IA`,
+    `# ${SITE_NAME} — ${JOB_TITLE.fr} (${JOB_TITLE.en})`,
     '',
-    `> Angelo ANDRIANANTENAINA is an entrepreneur and freelance AI engineer based in ${LOCATION_LABEL} (UTC+3), working remotely in French and English for SMEs, startups and freelancers. Services: n8n automation and AI agents, web and SaaS development, data and predictive models, AI content marketing. Co-founder of GoalPay (100M+ Ariary processed). Indicative prices are published for every service.`,
+    `> Angelo ANDRIANANTENAINA is a freelance AI developer (${JOB_TITLE.fr}) based in ${LOCATION_LABEL} (UTC+3), working remotely in French and English for companies, startups and agencies. He designs and builds AI agents, RAG assistants and MCP (Model Context Protocol) integrations, n8n automations, web and SaaS products, and data / predictive models. Agencies can subcontract AI work to him (white label, NDA, work inside their tools). He designs the architecture himself and uses Claude Code (Anthropic) to speed up implementation; every step is reviewed and tested. ${GOALPAY_ROLE.en} (100M+ Ariary processed). Indicative prices are published for every service.`,
     '',
     `Not to be confused with the Malagasy footballer of the same name. About page: ${abs(aboutPath('en'))} (FR: ${abs(aboutPath('fr'))}). Company: ${GOALPAY.name} (${GOALPAY.url}).`,
     '',

@@ -23,6 +23,11 @@ export const ALT_NAME = 'ANDRIANANTENAINA Angelo'
 export const LOCATION = { city: 'Antananarivo', country: 'Madagascar', countryCode: 'MG' } as const
 export const LOCATION_LABEL = `${LOCATION.city}, ${LOCATION.country}`
 
+/** Professional title, everywhere the main title is shown (hero, About, JSON-LD, og:image:alt, llms.txt) */
+export const JOB_TITLE = { fr: 'Développeur IA freelance', en: 'Freelance AI Developer' } as const
+/** Entrepreneurship is a proof point, not a title */
+export const GOALPAY_ROLE = { fr: 'Co-fondateur de GoalPay', en: 'Co-founder of GoalPay' } as const
+
 export const OG_IMAGE = `${SITE_URL}/preview-opengraph.jpg`
 export const PROFILE_IMAGE = `${SITE_URL}/images/profile.jpg`
 

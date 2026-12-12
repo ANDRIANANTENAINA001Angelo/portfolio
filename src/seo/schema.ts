@@ -2,7 +2,7 @@
  * schema.org builders (JSON-LD). One Person + one ProfessionalService entity,
  * referenced by @id from every page so search and answer engines link them together.
  */
-import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILES, GOALPAY, LOCATION, LOCATION_LABEL } from '@/config'
+import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILES, GOALPAY, LOCATION, LOCATION_LABEL, JOB_TITLE, GOALPAY_ROLE } from '@/config'
 import { services, type Service } from '@/data/services'
 import type { Project } from '@/data/projects'
 import type { Article, ArticleBody } from '@/data/articles'
@@ -30,16 +30,16 @@ export function personSchema(lang: Lang) {
     url: `${SITE_URL}/`,
     mainEntityOfPage: absoluteUrl(aboutPath(lang)),
     image: PROFILE_IMAGE,
-    jobTitle: lang === 'fr' ? 'Entrepreneur & Ingénieur IA' : 'Entrepreneur & AI Engineer',
+    jobTitle: [JOB_TITLE[lang], GOALPAY_ROLE[lang]],
     description:
       lang === 'fr'
-        ? `Entrepreneur et ingénieur IA basé à ${LOCATION_LABEL} : automatisation n8n, agents IA, data et développement SaaS, en freelance ou en équipe. Co-fondateur de GoalPay.`
-        : `Entrepreneur and AI engineer based in ${LOCATION_LABEL}: n8n automation, AI agents, data and SaaS development, freelance or embedded in teams. Co-founder of GoalPay.`,
+        ? `Développeur IA freelance basé à ${LOCATION_LABEL} : agents IA, assistants RAG et intégrations MCP, automatisation n8n, data et développement SaaS, pour des entreprises ou en sous-traitance pour des agences. Co-fondateur de GoalPay.`
+        : `Freelance AI developer based in ${LOCATION_LABEL}: AI agents, RAG assistants and MCP integrations, n8n automation, data and SaaS development, for companies or as a subcontractor for agencies. Co-founder of GoalPay.`,
     // Homonyms exist (notably a Malagasy footballer): spell out who this entity is
     disambiguatingDescription:
       lang === 'fr'
-        ? 'Ingénieur IA et co-fondateur de la FinTech GoalPay, diplômé de l’ENI Fianarantsoa. À ne pas confondre avec le footballeur homonyme.'
-        : 'AI engineer and co-founder of the FinTech GoalPay, graduate of ENI Fianarantsoa. Not to be confused with the footballer of the same name.',
+        ? 'Développeur IA freelance et co-fondateur de la FinTech GoalPay, diplômé de l’ENI Fianarantsoa. À ne pas confondre avec le footballeur homonyme.'
+        : 'Freelance AI developer and co-founder of the FinTech GoalPay, graduate of ENI Fianarantsoa. Not to be confused with the footballer of the same name.',
     email: SOCIAL.email,
     telephone: SOCIAL.phone,
     address: { '@type': 'PostalAddress', addressLocality: LOCATION.city, addressCountry: LOCATION.countryCode },
@@ -53,7 +53,8 @@ export function personSchema(lang: Lang) {
     },
     knowsLanguage: ['fr', 'en', 'mg'],
     knowsAbout: [
-      'n8n', 'Automatisation', 'AI agents', 'LLM', 'RAG', 'MLOps', 'Machine Learning',
+      'Agents IA', 'AI agents', 'RAG', 'MCP (Model Context Protocol)', 'OpenAI API', 'Claude Code', 'LLM',
+      'n8n', 'Automatisation', 'MLOps', 'Machine Learning',
       'Data science', 'SaaS', 'Laravel', 'FastAPI', 'Python', 'Vue.js', 'PostgreSQL', 'SEO', 'AEO'
     ],
     worksFor: [{ '@id': BUSINESS_ID }, { '@id': GOALPAY_ID }],
@@ -109,7 +110,7 @@ export function businessSchema(lang: Lang) {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': BUSINESS_ID,
-    name: lang === 'fr' ? `${SITE_NAME} — Entrepreneur & Ingénieur IA` : `${SITE_NAME} — Entrepreneur & AI Engineer`,
+    name: `${SITE_NAME} — ${JOB_TITLE[lang]}`,
     url: `${SITE_URL}/`,
     image: OG_IMAGE,
     logo: PROFILE_IMAGE,

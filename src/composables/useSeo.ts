@@ -1,5 +1,5 @@
 import { useHead } from '@unhead/vue'
-import { SITE_URL, SITE_NAME, OG_IMAGE } from '@/config'
+import { SITE_URL, SITE_NAME, OG_IMAGE, JOB_TITLE } from '@/config'
 import type { Lang } from '@/i18n'
 
 export interface SeoInput {
@@ -56,7 +56,7 @@ export function useSeo(input: SeoInput) {
       { property: 'og:image:type', content: 'image/jpeg' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: `${SITE_NAME} — ${input.lang === 'fr' ? 'Entrepreneur & Ingénieur IA' : 'Entrepreneur & AI Engineer'}` },
+      { property: 'og:image:alt', content: `${SITE_NAME} — ${JOB_TITLE[input.lang]}` },
       { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:locale', content: input.lang === 'fr' ? 'fr_FR' : 'en_US' },
       { property: 'og:locale:alternate', content: input.lang === 'fr' ? 'en_US' : 'fr_FR' },
