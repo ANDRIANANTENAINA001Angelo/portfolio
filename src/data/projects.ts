@@ -120,7 +120,7 @@ export const projects: Project[] = [
     technologies: ['Laravel', 'PostgreSQL', 'WebSockets', 'REST APIs', 'Swagger/OpenAPI', 'PHPUnit', 'Redis', 'Queues'],
     tags: ['fintech', 'fullstack', 'saas'],
     images: [
-      { src: img('goalpay/acceuil.webp'), alt: 'GoalPay Accueil' },
+      { src: img('goalpay/acceuil.webp'), alt: 'GoalPay : page d’accueil de la plateforme de paiement' },
       { src: img('goalpay/portal-payment.webp'), alt: 'GoalPay Portal de Paiement' },
       { src: img('goalpay/donation.webp'), alt: 'GoalPay Donation' }
     ],
@@ -246,27 +246,27 @@ export const projects: Project[] = [
       en: 'Achieve reliable transcription of ancient Hebrew (audio + scanned documents) while standard models have a very high error rate.'
     },
     solution: {
-      fr: 'Pipeline hybride : Google Cloud Speech-to-Text + OCR, puis rescoring linguistique custom (KenLM + lexique hébraïque) pour corriger les erreurs.',
-      en: 'Hybrid pipeline: Google Cloud Speech-to-Text + OCR, followed by custom linguistic rescoring (KenLM + Hebrew lexicon) to correct errors.'
+      fr: 'Pipeline hybride : Google Cloud Speech-to-Text + OCR, puis rescoring linguistique custom (KenLM + lexique hébraïque) pour corriger les erreurs. Depuis l’interface de correction, une auto-correction par GPT (API OpenAI) reprend ensuite la sortie paragraphe par paragraphe : plusieurs segments partent en un seul appel pour donner le contexte au modèle, chaque segment est balisé pour être réécrit isolément en base, la consigne interdit de changer le sens, et le résultat reste soumis à la validation humaine.',
+      en: 'Hybrid pipeline: Google Cloud Speech-to-Text + OCR, followed by custom linguistic rescoring (KenLM + Hebrew lexicon) to correct errors. From the correction interface, a GPT auto-correction step (OpenAI API) then reworks the output paragraph by paragraph: several segments are sent in a single call so the model has context, each segment is tagged so it can be rewritten on its own in the database, the instructions forbid changing the meaning, and the result still goes through human review.'
     },
     architecture: {
-      fr: 'Audio / scans → Google Cloud Speech-to-Text + OCR → rescoring linguistique (KenLM + lexique hébraïque) → API Laravel/FastAPI → interface de correction.',
-      en: 'Audio / scans → Google Cloud Speech-to-Text + OCR → linguistic rescoring (KenLM + Hebrew lexicon) → Laravel/FastAPI API → correction UI.'
+      fr: 'Audio / scans → Google Cloud Speech-to-Text + OCR → rescoring linguistique (KenLM + lexique hébraïque) → API Laravel/FastAPI → interface de correction → auto-correction par paragraphe (GPT, API OpenAI) → validation humaine.',
+      en: 'Audio / scans → Google Cloud Speech-to-Text + OCR → linguistic rescoring (KenLM + Hebrew lexicon) → Laravel/FastAPI API → correction UI → paragraph-level auto-correction (GPT, OpenAI API) → human review.'
     },
     results: {
       fr: 'Réduction du WER de ~140 % à 10 % sur un corpus d’hébreu ancien grâce au pipeline de correction linguistique.',
       en: 'WER reduced from ~140% to 10% on an ancient Hebrew corpus thanks to the linguistic correction pipeline.'
     },
-    technologies: ['Laravel', 'FastAPI', 'Google Cloud Speech-to-Text', 'OCR', 'PostgreSQL', 'KenLM'],
+    technologies: ['Laravel', 'FastAPI', 'Google Cloud Speech-to-Text', 'OCR', 'PostgreSQL', 'KenLM', 'OpenAI API (GPT)'],
     tags: ['ai', 'speech', 'ocr', 'nlp'],
     images: [
-      { src: img('hebreu-whisper/acceuil.webp'), alt: 'Hebrew Whisper Acceuil' },
-      { src: img('hebreu-whisper/connexion.webp'), alt: 'Hebrew Whisper Connexion' },
-      { src: img('hebreu-whisper/page-correction-ia.webp'), alt: 'Hebrew Whisper Transcription et correction IA' },
-      { src: img('hebreu-whisper/page-transcription-reference.webp'), alt: 'Hebrew Whisper Transcription et référence bibliotheque' },
-      { src: img('hebreu-whisper/page-transcription-reference-mobile.webp'), alt: 'Hebrew Whisper Transcription et référence bibliotheque mobile' }
+      { src: img('hebreu-whisper/acceuil.webp'), alt: 'Hébreu Whisper : page d’accueil de l’application de transcription d’hébreu ancien' },
+      { src: img('hebreu-whisper/connexion.webp'), alt: 'Hébreu Whisper : page de connexion' },
+      { src: img('hebreu-whisper/page-correction-ia.webp'), alt: 'Hébreu Whisper : transcription d’hébreu ancien et auto-correction par IA' },
+      { src: img('hebreu-whisper/page-transcription-reference.webp'), alt: 'Hébreu Whisper : transcription comparée à une référence de la bibliothèque' },
+      { src: img('hebreu-whisper/page-transcription-reference-mobile.webp'), alt: 'Hébreu Whisper sur mobile : transcription et référence de la bibliothèque' }
     ],
-    featured: true,          // ou true si tu veux le mettre en avant
+    featured: true,
     year: '2025 – Présent',
     status: 'live',
     metrics: [
