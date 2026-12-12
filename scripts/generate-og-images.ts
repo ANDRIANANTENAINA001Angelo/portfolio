@@ -19,7 +19,7 @@ const GREEN = '#7cc39c'
  * Share of the screenshot height to crop at the top: most screenshots include the desktop bar
  * and browser chrome (personal tabs), which must not appear in a social preview.
  */
-const TOP_CROP: Record<string, number> = { 'assistant-sav-ia-ecommerce': 0, 'predictor-bot': 0.13 }
+const TOP_CROP: Record<string, number> = { 'assistant-sav-ia-ecommerce': 0, 'ai-photo-album': 0, 'predictor-bot': 0.13 }
 const DEFAULT_TOP_CROP = 0.235
 
 mkdirSync('public/images/og', { recursive: true })

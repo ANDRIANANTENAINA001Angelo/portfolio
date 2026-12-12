@@ -222,6 +222,8 @@ export const projects: Project[] = [
     technologies: ['Laravel', 'FastAPI', 'Python', 'OpenCV', 'dlib', 'OpenAI', 'PostgreSQL', 'REST APIs'],
     tags: ['ai', 'computer-vision', 'llm'],
     images: [
+      { src: img('ai-photo-album/accueil.webp'), alt: 'AI Photo Album : page d’accueil du studio d’albums événementiels, de vos photos à un album mis en page par l’IA' },
+      { src: img('ai-photo-album/parcours.webp'), alt: 'AI Photo Album : parcours en trois étapes (import des photos, validation des moments regroupés par l’IA, composition de l’album)' },
       { src: img('ai-photo-album/dashboard.webp'), alt: 'AI Photo Album : tableau de bord pour créer un album événementiel (import, validation des moments, mise en page IA)' },
       { src: img('ai-photo-album/groupement.webp'), alt: 'AI Photo Album : groupement des photos par personnage suggéré par l’IA, avec les difficultés signalées' },
       { src: img('ai-photo-album/editeur.webp'), alt: 'AI Photo Album : éditeur de pages d’album avec glisser-déposer des photos et bouton de mise en page IA' }
