@@ -225,11 +225,11 @@ export const content = {
         },
         {
           q: 'Quels sont vos délais habituels ?',
-          a: 'De 1 à 10 semaines selon le service : 1 à 3 semaines pour une automatisation n8n ou un site vitrine, 2 à 5 semaines pour un agent IA, 3 à 6 semaines pour un modèle prédictif en production, 4 à 10 semaines pour un MVP SaaS.'
+          a: 'De 1 à 10 semaines selon le service : 1 à 3 semaines pour une automatisation n8n ou un site vitrine, 1 à 2 semaines pour un prototype d’agent IA, 2 à 4 semaines pour un assistant RAG, 3 à 6 semaines pour un modèle prédictif en production, 4 à 10 semaines pour un MVP SaaS.'
         },
         {
           q: 'Comment le prix est-il fixé ?',
-          a: 'Chaque service affiche une fourchette indicative : par exemple 800 à 2 500 € pour une automatisation n8n, 1 500 à 4 000 € pour un agent IA, 3 000 à 8 000 € pour un MVP SaaS. Le devis final est fixé par écrit après le premier échange, selon le périmètre.'
+          a: 'Chaque service affiche une fourchette indicative : par exemple 800 à 2 500 € pour une automatisation n8n, 2 000 à 5 000 € pour un [assistant RAG sur vos documents](service:ai-agents-rag-mcp), 3 000 à 8 000 € pour un MVP SaaS. Le devis final est fixé par écrit après le premier échange, selon le périmètre.'
         },
         {
           q: 'Travaillez-vous avec des clients à l’international, en remote ?',
@@ -246,6 +246,14 @@ export const content = {
         {
           q: 'Proposez-vous des automatisations avec n8n et des agents IA ?',
           a: 'Oui, c’est mon cœur de métier : workflows n8n qui relient vos outils (formulaires, CRM, agenda, email, facturation) et agents IA qui qualifient vos prospects, prennent des rendez-vous, relancent et répondent à vos clients, avec validation humaine sur les actions sensibles.'
+        },
+        {
+          q: 'Utilisez-vous l’IA pour développer ?',
+          a: 'Oui. Je conçois l’architecture et les spécifications moi-même, puis j’utilise Claude Code (Anthropic) pour accélérer l’implémentation. Chaque étape est relue, testée et comprise avant d’être livrée : des délais plus courts, sans perdre la maîtrise du code.'
+        },
+        {
+          q: 'Travaillez-vous en sous-traitance pour des agences ?',
+          a: 'Oui. J’interviens en renfort ou en marque blanche (livrables à votre nom), sous NDA si besoin, directement dans vos outils : Git, Jira ou Linear, Slack. Je communique en français et en anglais, sur un fuseau UTC+3 proche de l’Europe. Le détail est sur la page [sous-traitance IA pour agences](service:ai-agents-rag-mcp#agences).'
         },
         {
           q: 'Proposez-vous un premier échange gratuit ?',
@@ -490,11 +498,11 @@ export const content = {
         },
         {
           q: 'What are your typical timelines?',
-          a: 'From 1 to 10 weeks depending on the service: 1 to 3 weeks for an n8n automation or a website, 2 to 5 weeks for an AI agent, 3 to 6 weeks for a predictive model in production, 4 to 10 weeks for a SaaS MVP.'
+          a: 'From 1 to 10 weeks depending on the service: 1 to 3 weeks for an n8n automation or a website, 1 to 2 weeks for an AI agent prototype, 2 to 4 weeks for a RAG assistant, 3 to 6 weeks for a predictive model in production, 4 to 10 weeks for a SaaS MVP.'
         },
         {
           q: 'How is pricing determined?',
-          a: 'Each service shows an indicative range: for example €800 to €2,500 for an n8n automation, €1,500 to €4,000 for an AI agent, €3,000 to €8,000 for a SaaS MVP. The final quote is agreed in writing after the first call, based on scope.'
+          a: 'Each service shows an indicative range: for example €800 to €2,500 for an n8n automation, €2,000 to €5,000 for a [RAG assistant on your documents](service:ai-agents-rag-mcp), €3,000 to €8,000 for a SaaS MVP. The final quote is agreed in writing after the first call, based on scope.'
         },
         {
           q: 'Do you work remotely with international clients?',
@@ -511,6 +519,14 @@ export const content = {
         {
           q: 'Do you build n8n automations and AI agents?',
           a: 'Yes, it is my core work: n8n workflows connecting your tools (forms, CRM, calendar, email, invoicing) and AI agents that qualify leads, book meetings, follow up and answer customers, with human approval for sensitive actions.'
+        },
+        {
+          q: 'Do you use AI to write code?',
+          a: 'Yes. I design the architecture and write the specifications myself, then use Claude Code (Anthropic) to speed up implementation. Every step is reviewed, tested and understood before delivery: shorter timelines without losing control of the code.'
+        },
+        {
+          q: 'Do you work as a subcontractor for agencies?',
+          a: 'Yes. I can join your team as extra capacity or work white label (deliverables under your name), under NDA if needed, directly in your tools: Git, Jira or Linear, Slack. I work in English and French, in a UTC+3 time zone close to Europe. Details on the [AI subcontracting for agencies](service:ai-agents-rag-mcp#agences) page.'
         },
         {
           q: 'Do you offer a free initial call?',

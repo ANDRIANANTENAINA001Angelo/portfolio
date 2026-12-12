@@ -2,6 +2,7 @@
  * schema.org builders (JSON-LD). One Person + one ProfessionalService entity,
  * referenced by @id from every page so search and answer engines link them together.
  */
+import { plainText } from '../utils/richText'
 import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILES, GOALPAY, LOCATION, LOCATION_LABEL, JOB_TITLE, GOALPAY_ROLE } from '@/config'
 import { services, type Service } from '@/data/services'
 import type { Project } from '@/data/projects'
@@ -93,7 +94,7 @@ export function articleSchema(article: Article, body: ArticleBody, lang: Lang, p
     '@id': `${absoluteUrl(path)}#article`,
     headline: body.title,
     description: body.description,
-    abstract: body.answer,
+    abstract: plainText(body.answer),
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
     inLanguage: lang,
@@ -183,13 +184,14 @@ export function serviceSchema(service: Service, lang: Lang) {
 }
 
 export function faqSchema(items: { q: string; a: string }[]) {
+  // Inline link markup (utils/richText.ts) is stripped: JSON-LD carries plain text
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: items.map(i => ({
       '@type': 'Question',
       name: i.q,
-      acceptedAnswer: { '@type': 'Answer', text: i.a }
+      acceptedAnswer: { '@type': 'Answer', text: plainText(i.a) }
     }))
   }
 }

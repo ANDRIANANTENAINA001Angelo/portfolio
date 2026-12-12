@@ -40,6 +40,34 @@ export const articlePath = (article: Article, lang: Lang): string | undefined =>
   return lang === 'fr' ? `/ressources/${t.slug}/` : `/en/resources/${t.slug}/`
 }
 
+/**
+ * Resolves an inline link target from content strings (see utils/richText.ts):
+ * service:ID, project:SLUG, article:ID (optionally with #anchor), or a FR path ("/a-propos/", "/#faq") localised for `lang`.
+ */
+export function resolveTarget(target: string, lang: Lang): string | undefined {
+  if (target.startsWith('/')) return withLang(target, lang)
+  const [ref, hash] = target.split('#')
+  const path = resolveRef(ref, lang)
+  return path && hash ? `${path}#${hash}` : path
+}
+
+function resolveRef(target: string, lang: Lang): string | undefined {
+  const [kind, id] = target.split(':')
+  if (kind === 'service') {
+    const s = services.find(x => x.id === id)
+    return s && servicePath(s, lang)
+  }
+  if (kind === 'project') {
+    const p = projects.find(x => x.slug === id)
+    return p && projectPath(p, lang)
+  }
+  if (kind === 'article') {
+    const a = articles.find(x => x.id === id)
+    return a && (articlePath(a, lang) ?? articlePath(a, lang === 'fr' ? 'en' : 'fr'))
+  }
+  return undefined
+}
+
 interface RouteLike {
   meta: Record<string, unknown>
   params: Record<string, string | string[] | undefined>

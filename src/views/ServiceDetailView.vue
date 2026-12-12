@@ -8,6 +8,7 @@ import { homePath, servicePath, servicesPath, projectPath } from '@/i18n'
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/seo/schema'
 import { SOCIAL } from '@/config'
 import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
+import RichText from '@/components/RichText.vue'
 
 const props = defineProps<{ slug: string }>()
 
@@ -108,7 +109,7 @@ if (found) {
 
       <section v-if="service.agencySection" id="agences" class="sp-block sp-agency card">
         <h2>{{ service.agencySection.title[lang] }}</h2>
-        <p>{{ service.agencySection.intro[lang] }}</p>
+        <p><RichText :text="service.agencySection.intro[lang]" /></p>
         <ul class="sp-list">
           <li v-for="item in service.agencySection.points[lang]" :key="item">{{ item }}</li>
         </ul>
@@ -146,7 +147,7 @@ if (found) {
         <div class="sp-faq">
           <details v-for="item in service.faq" :key="item.q.fr">
             <summary>{{ item.q[lang] }}</summary>
-            <p>{{ item.a[lang] }}</p>
+            <p><RichText :text="item.a[lang]" /></p>
           </details>
         </div>
       </section>

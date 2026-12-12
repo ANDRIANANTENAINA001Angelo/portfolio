@@ -8,6 +8,7 @@ import { SITE_NAME } from '@/config'
 import { aboutPath, articlePath, homePath, resourcesPath, servicePath } from '@/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema } from '@/seo/schema'
 import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
+import RichText from '@/components/RichText.vue'
 
 const props = defineProps<{ slug: string }>()
 
@@ -72,14 +73,14 @@ if (found) {
 
       <section class="ar-answer card">
         <h2 class="ar-answer-label">{{ t.resources.answerLabel }}</h2>
-        <p>{{ body.answer }}</p>
+        <p><RichText :text="body.answer" /></p>
       </section>
 
       <section v-for="section in body.sections" :key="section.heading" class="ar-section">
         <h2>{{ section.heading }}</h2>
-        <p v-for="(p, i) in section.paragraphs" :key="i">{{ p }}</p>
+        <p v-for="(p, i) in section.paragraphs" :key="i"><RichText :text="p" /></p>
         <ul v-if="section.list">
-          <li v-for="item in section.list" :key="item">{{ item }}</li>
+          <li v-for="item in section.list" :key="item"><RichText :text="item" /></li>
         </ul>
       </section>
 
@@ -88,7 +89,7 @@ if (found) {
         <div class="ar-faq">
           <details v-for="item in body.faq" :key="item.q">
             <summary>{{ item.q }}</summary>
-            <p>{{ item.a }}</p>
+            <p><RichText :text="item.a" /></p>
           </details>
         </div>
       </section>

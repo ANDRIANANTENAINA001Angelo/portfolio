@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useLang } from '@/composables/useLang'
+import RichText from '@/components/RichText.vue'
 
 const { t } = useLang()
 </script>
@@ -15,7 +16,7 @@ const { t } = useLang()
       <div class="faq-list">
         <details v-for="(item, i) in t.faq.items" :key="i" class="faq-item">
           <summary class="faq-question">{{ item.q }}</summary>
-          <p class="faq-answer">{{ item.a }}</p>
+          <p class="faq-answer"><RichText :text="item.a" /></p>
         </details>
       </div>
     </div>

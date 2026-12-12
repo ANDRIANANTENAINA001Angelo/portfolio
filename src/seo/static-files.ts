@@ -7,7 +7,8 @@ import { content } from '../data/content'
 import { projects } from '../data/projects'
 import { services, formatOfferPrice } from '../data/services'
 import { articles } from '../data/articles'
-import { aboutPath, allPages, articlePath, homePath, projectPath, resourcesPath, servicePath, servicesPath, LANGS, type Lang } from '../i18n'
+import { aboutPath, allPages, articlePath, homePath, projectPath, resourcesPath, servicePath, servicesPath, resolveTarget, LANGS, type Lang } from '../i18n'
+import { linkTargets } from '../utils/richText'
 
 const abs = (path: string) => (path === '/' ? `${PROD_URL}/` : `${PROD_URL}${path}`)
 
@@ -61,7 +62,28 @@ export function robotsTxt(): string {
 }
 
 /** llms.txt (https://llmstxt.org): a Markdown digest answer engines can quote directly. */
+/** Inline links (utils/richText.ts) become absolute Markdown links in llms.txt */
+const mdLinks = (text: string, lang: Lang) =>
+  text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, anchor: string, target: string) => {
+    const path = resolveTarget(target, lang)
+    if (!path) throw new Error(`Lien interne introuvable dans le contenu : ${target}`)
+    return `[${anchor}](${abs(path)})`
+  })
+
+/** Fails the build if any inline link in the data points to an unknown page */
+function checkContentLinks() {
+  const walk = (v: unknown): string[] =>
+    typeof v === 'string' ? linkTargets(v) : v && typeof v === 'object' ? Object.values(v).flatMap(walk) : []
+  const targets = new Set(walk([content, services, projects, articles]))
+  for (const target of targets) {
+    for (const lang of LANGS) {
+      if (!resolveTarget(target, lang)) throw new Error(`Lien interne introuvable dans le contenu : ${target}`)
+    }
+  }
+}
+
 export function llmsTxt(): string {
+  checkContentLinks()
   const fr = content.fr
   const lines: string[] = [
     `# ${SITE_NAME} — ${JOB_TITLE.fr} (${JOB_TITLE.en})`,
@@ -76,7 +98,7 @@ export function llmsTxt(): string {
     ''
   ]
   for (const s of services) {
-    lines.push(`### [${s.title.fr}](${abs(servicePath(s, 'fr'))})`, '', s.summary.fr, '')
+    lines.push(`### [${s.title.fr}](${abs(servicePath(s, 'fr'))})`, '', mdLinks(s.summary.fr, 'fr'), '')
     for (const o of s.offers) {
       const timeline = o.timeline ? `, ${o.timeline.fr}` : ''
       lines.push(`- ${o.name.fr} : ${formatOfferPrice(o, 'fr')}${timeline}. ${o.description.fr}`)
@@ -94,7 +116,7 @@ export function llmsTxt(): string {
     for (const lang of LANGS) {
       const body = a.translations[lang]
       const path = articlePath(a, lang)
-      if (body && path) lines.push(`- [${body.title}](${abs(path)}): ${body.answer}`)
+      if (body && path) lines.push(`- [${body.title}](${abs(path)}): ${mdLinks(body.answer, lang)}`)
     }
   }
 
@@ -103,7 +125,7 @@ export function llmsTxt(): string {
 
   lines.push('', '## FAQ', '')
   for (const item of fr.faq.items) {
-    lines.push(`**${item.q}**`, '', item.a, '')
+    lines.push(`**${item.q}**`, '', mdLinks(item.a, 'fr'), '')
   }
 
   lines.push(
