@@ -280,6 +280,30 @@ export function metricValue(value: string | { fr: string; en: string }, lang: 'f
   return typeof value === 'string' ? value : value[lang]
 }
 
+const normTech = (tech: string) => tech.toLowerCase().replace(/\(.*?\)/g, '').replace(/\bapi\b/g, '').trim()
+
+/**
+ * Similar case studies, computed at build time from shared tags (weight 2) and technologies (weight 1).
+ * Ties keep the order of `projects`.
+ */
+export function similarProjects(slug: string, limit = 3): Project[] {
+  const source = getProjectBySlug(slug)
+  if (!source) return []
+  const techs = new Set(source.technologies.map(normTech))
+  return projects
+    .filter(p => p.slug !== slug)
+    .map(p => ({
+      p,
+      score:
+        2 * p.tags.filter(tag => source.tags.includes(tag)).length +
+        p.technologies.filter(tech => techs.has(normTech(tech))).length
+    }))
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(x => x.p)
+}
+
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find(p => p.slug === slug)
 }

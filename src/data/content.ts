@@ -139,6 +139,7 @@ export const content = {
         completed: 'Terminé',
         'in-progress': 'En cours'
       },
+      similar: 'Projets similaires',
       back: 'Retour aux études de cas'
     },
     skills: {
@@ -414,6 +415,7 @@ export const content = {
         completed: 'Completed',
         'in-progress': 'In progress'
       },
+      similar: 'Similar projects',
       back: 'Back to case studies'
     },
     skills: {

@@ -3,7 +3,7 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
 import { useSeo } from '@/composables/useSeo'
-import { getProjectBySlug, metricValue, type Project } from '@/data/projects'
+import { getProjectBySlug, metricValue, similarProjects, type Project } from '@/data/projects'
 import { services } from '@/data/services'
 import { homePath, projectPath, servicePath } from '@/i18n'
 import { breadcrumbSchema, projectSchema } from '@/seo/schema'
@@ -27,6 +27,7 @@ if (!project.value) {
 
 // Services that cite this project as an example (internal linking both ways)
 const linkedServices = services.filter(s => s.relatedProjects.includes(props.slug))
+const similar = similarProjects(props.slug)
 
 const crumbs = project.value
   ? [
@@ -259,6 +260,18 @@ const onImgError = (e: Event) => {
           </div>
         </section>
       </div>
+
+      <section v-if="similar.length" class="similar">
+        <h2>{{ t.projects.similar }}</h2>
+        <div class="similar-grid">
+          <article v-for="p in similar" :key="p.slug" class="similar-card">
+            <h3>
+              <router-link :to="projectPath(p, lang)">{{ p.title[lang] }}</router-link>
+            </h3>
+            <p>{{ p.shortDescription[lang] }}</p>
+          </article>
+        </div>
+      </section>
     </div>
   </div>
 </template>
@@ -266,6 +279,48 @@ const onImgError = (e: Event) => {
 <style scoped>
 .project-detail {
   padding: 2.5rem 0 5rem;
+}
+
+.similar {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--text);
+}
+
+.similar h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.similar-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.similar-card h3 a {
+  color: var(--text);
+}
+
+.similar-card h3 a:hover {
+  color: var(--primary);
+}
+
+.similar-card p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 800px) {
+  .similar-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .service-link {
