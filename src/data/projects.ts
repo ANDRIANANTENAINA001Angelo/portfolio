@@ -190,8 +190,8 @@ export const projects: Project[] = [
       en: 'AI Photo Album'
     },
     shortDescription: {
-      fr: 'Organisation intelligente d’albums photo par reconnaissance d’images, recherche sémantique et tri automatisé.',
-      en: 'Intelligent photo album organization via image recognition, semantic search and automated sorting.'
+      fr: 'Organisation intelligente d’albums photo : reconnaissance faciale locale, puis groupement des scènes et mise en page par l’API OpenAI (GPT-4.1 nano).',
+      en: 'Intelligent photo album organization: local face recognition, then scene grouping and page layout through the OpenAI API (GPT-4.1 nano).'
     },
     longDescription: {
       fr: 'Application web permettant l’organisation intelligente d’albums photo. Architecture hybride coût-optimisée combinant vision classique et LLM pour le groupement contextuel.',
@@ -216,10 +216,11 @@ export const projects: Project[] = [
     technologies: ['Laravel', 'FastAPI', 'Python', 'OpenCV', 'dlib', 'OpenAI', 'PostgreSQL', 'REST APIs'],
     tags: ['ai', 'computer-vision', 'llm'],
     images: [
-      { src: img('ai-photo-album/dashboard.webp'), alt: 'Dashboard' },
-      { src: img('ai-photo-album/groupement.webp'), alt: 'Groupement' },
-      { src: img('ai-photo-album/editeur.webp'), alt: 'Editeur' }
+      { src: img('ai-photo-album/dashboard.webp'), alt: 'AI Photo Album : tableau de bord pour créer un album événementiel (import, validation des moments, mise en page IA)' },
+      { src: img('ai-photo-album/groupement.webp'), alt: 'AI Photo Album : groupement des photos par personnage suggéré par l’IA, avec les difficultés signalées' },
+      { src: img('ai-photo-album/editeur.webp'), alt: 'AI Photo Album : éditeur de pages d’album avec glisser-déposer des photos et bouton de mise en page IA' }
     ],
+    demo: 'https://album.andrianantenaina-angelo.site',
     featured: true,
     year: '2025 – Présent',
     status: 'live'
