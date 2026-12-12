@@ -103,4 +103,4 @@ export const PROFILES: OnlineProfile[] = [
 ]
 
 /** GoalPay, the company I co-founded (Organization entity in JSON-LD) */
-export const GOALPAY = { name: 'GoalPay', url: 'https://goalpay.pro' } as const
+export const GOALPAY = { name: 'GoalPay', url: 'https://goalpay.mg' } as const

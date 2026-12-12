@@ -124,7 +124,7 @@ export const projects: Project[] = [
       { src: img('goalpay/portal-payment.webp'), alt: 'GoalPay Portal de Paiement' },
       { src: img('goalpay/donation.webp'), alt: 'GoalPay Donation' }
     ],
-    demo: 'https://goalpay.pro',
+    demo: 'https://goalpay.mg',
     featured: true,
     year: '2025 – Présent',
     status: 'live',
