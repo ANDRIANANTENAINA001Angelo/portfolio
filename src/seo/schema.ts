@@ -2,7 +2,7 @@
  * schema.org builders (JSON-LD). One Person + one ProfessionalService entity,
  * referenced by @id from every page so search and answer engines link them together.
  */
-import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILES, GOALPAY } from '@/config'
+import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILES, GOALPAY, LOCATION, LOCATION_LABEL } from '@/config'
 import { services, type Service } from '@/data/services'
 import type { Project } from '@/data/projects'
 import type { Article, ArticleBody } from '@/data/articles'
@@ -33,8 +33,8 @@ export function personSchema(lang: Lang) {
     jobTitle: lang === 'fr' ? 'Entrepreneur & Ingénieur IA' : 'Entrepreneur & AI Engineer',
     description:
       lang === 'fr'
-        ? 'Entrepreneur et ingénieur IA basé à Fianarantsoa, Madagascar : automatisation n8n, agents IA, data et développement SaaS, en freelance ou en équipe. Co-fondateur de GoalPay.'
-        : 'Entrepreneur and AI engineer based in Fianarantsoa, Madagascar: n8n automation, AI agents, data and SaaS development, freelance or embedded in teams. Co-founder of GoalPay.',
+        ? `Entrepreneur et ingénieur IA basé à ${LOCATION_LABEL} : automatisation n8n, agents IA, data et développement SaaS, en freelance ou en équipe. Co-fondateur de GoalPay.`
+        : `Entrepreneur and AI engineer based in ${LOCATION_LABEL}: n8n automation, AI agents, data and SaaS development, freelance or embedded in teams. Co-founder of GoalPay.`,
     // Homonyms exist (notably a Malagasy footballer): spell out who this entity is
     disambiguatingDescription:
       lang === 'fr'
@@ -42,8 +42,8 @@ export function personSchema(lang: Lang) {
         : 'AI engineer and co-founder of the FinTech GoalPay, graduate of ENI Fianarantsoa. Not to be confused with the footballer of the same name.',
     email: SOCIAL.email,
     telephone: SOCIAL.phone,
-    address: { '@type': 'PostalAddress', addressLocality: 'Fianarantsoa', addressCountry: 'MG' },
-    homeLocation: { '@type': 'Place', name: 'Fianarantsoa, Madagascar' },
+    address: { '@type': 'PostalAddress', addressLocality: LOCATION.city, addressCountry: LOCATION.countryCode },
+    homeLocation: { '@type': 'Place', name: LOCATION_LABEL },
     nationality: { '@type': 'Country', name: 'Madagascar' },
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'École Nationale d’Informatique (ENI) Fianarantsoa' },
     hasCredential: {
@@ -69,7 +69,7 @@ export function goalpaySchema() {
     name: GOALPAY.name,
     url: GOALPAY.url,
     founder: { '@id': PERSON_ID },
-    address: { '@type': 'PostalAddress', addressCountry: 'MG' }
+    address: { '@type': 'PostalAddress', addressCountry: LOCATION.countryCode }
   }
 }
 
@@ -116,7 +116,7 @@ export function businessSchema(lang: Lang) {
     email: SOCIAL.email,
     telephone: SOCIAL.phone,
     founder: { '@id': PERSON_ID },
-    address: { '@type': 'PostalAddress', addressLocality: 'Fianarantsoa', addressCountry: 'MG' },
+    address: { '@type': 'PostalAddress', addressLocality: LOCATION.city, addressCountry: LOCATION.countryCode },
     areaServed: AREA_SERVED,
     availableLanguage: ['fr', 'en'],
     priceRange: '€€',

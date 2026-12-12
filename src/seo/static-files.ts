@@ -2,7 +2,7 @@
  * Build-time generation of sitemap.xml, robots.txt and llms.txt from the same data
  * as the pages, so they never drift. Called from vite.config.ts (Node context).
  */
-import { PROD_URL, SITE_NAME, SOCIAL, PROFILES, GOALPAY } from '../config'
+import { PROD_URL, SITE_NAME, SOCIAL, PROFILES, GOALPAY, LOCATION_LABEL } from '../config'
 import { content } from '../data/content'
 import { projects } from '../data/projects'
 import { services, formatOfferPrice } from '../data/services'
@@ -66,7 +66,7 @@ export function llmsTxt(): string {
   const lines: string[] = [
     `# ${SITE_NAME} — Entrepreneur & Ingénieur IA`,
     '',
-    '> Angelo ANDRIANANTENAINA is an entrepreneur and freelance AI engineer based in Fianarantsoa, Madagascar (UTC+3), working remotely in French and English for SMEs, startups and freelancers. Services: n8n automation and AI agents, web and SaaS development, data and predictive models, AI content marketing. Co-founder of GoalPay (100M+ Ariary processed). Indicative prices are published for every service.',
+    `> Angelo ANDRIANANTENAINA is an entrepreneur and freelance AI engineer based in ${LOCATION_LABEL} (UTC+3), working remotely in French and English for SMEs, startups and freelancers. Services: n8n automation and AI agents, web and SaaS development, data and predictive models, AI content marketing. Co-founder of GoalPay (100M+ Ariary processed). Indicative prices are published for every service.`,
     '',
     `Not to be confused with the Malagasy footballer of the same name. About page: ${abs(aboutPath('en'))} (FR: ${abs(aboutPath('fr'))}). Company: ${GOALPAY.name} (${GOALPAY.url}).`,
     '',

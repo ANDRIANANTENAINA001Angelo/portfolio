@@ -1,3 +1,5 @@
+import { LOCATION_LABEL } from '../config'
+
 export type Lang = 'fr' | 'en'
 
 export const content = {
@@ -65,7 +67,7 @@ export const content = {
       title: 'À propos',
       subtitle: 'Entrepreneur et ingénieur IA : je livre en production, et je raisonne en résultats.',
       body: [
-        'Je suis Angelo ANDRIANANTENAINA, entrepreneur et ingénieur IA basé à Fianarantsoa, Madagascar (UTC+3, aligné avec l’Europe). Je conçois des produits qui combinent développement logiciel et intelligence artificielle, et je les mets réellement en production.',
+        `Je suis Angelo ANDRIANANTENAINA, entrepreneur et ingénieur IA basé à ${LOCATION_LABEL} (UTC+3, aligné avec l’Europe). Je conçois des produits qui combinent développement logiciel et intelligence artificielle, et je les mets réellement en production.`,
         'En tant que co-fondateur de GoalPay, j’ai conçu et développé une plateforme FinTech qui a déjà traité plus de 100 millions d’Ariary sur 4 500+ transactions. Cette expérience m’a appris à coder pour le réel : sécurité, performance, observabilité et continuité de service.',
         'Mon Master en Intelligence Artificielle (Gouvernance et Ingénierie des Données, ENI Fianarantsoa) me donne une double compétence : comprendre les modèles de Machine Learning et les rendre utilisables dans de vrais produits (RAG, LLM, MLOps).',
         'Ma façon de travailler : communication claire et régulière (essentielle en remote et en asynchrone), livraisons fréquentes plutôt qu’un grand livrable final, et une documentation technique que vous pouvez relire sans moi.'
@@ -161,7 +163,7 @@ export const content = {
       subtitle: 'PME, startup ou pair technique — je suis ouvert à l’échange, en français ou en anglais.',
       email: 'contact@andrianantenaina-angelo.site',
       phone: '+261 34 59 92 047',
-      location: 'Fianarantsoa, Madagascar (UTC+3) · Remote-friendly',
+      location: `${LOCATION_LABEL} (UTC+3) · Remote-friendly`,
       cta: 'Envoyer un message',
       available: 'Disponible pour des missions freelance et des postes remote.',
       booking: 'Réserver un créneau de 30 min',
@@ -173,10 +175,10 @@ export const content = {
     },
     aboutPage: {
       metaTitle: 'À propos — Angelo ANDRIANANTENAINA, entrepreneur & ingénieur IA',
-      metaDescription: 'Qui est Angelo ANDRIANANTENAINA ? Entrepreneur et ingénieur IA basé à Fianarantsoa, Madagascar, co-fondateur de GoalPay. Parcours, spécialités et liens vers tous ses profils.',
-      role: 'Entrepreneur & Ingénieur IA · Fianarantsoa, Madagascar',
+      metaDescription: `Qui est Angelo ANDRIANANTENAINA ? Entrepreneur et ingénieur IA basé à ${LOCATION_LABEL}, co-fondateur de GoalPay. Parcours, spécialités et liens vers tous ses profils.`,
+      role: `Entrepreneur & Ingénieur IA · ${LOCATION_LABEL}`,
       answerLabel: 'Qui est Angelo ANDRIANANTENAINA ?',
-      answer: 'Angelo ANDRIANANTENAINA est un entrepreneur et ingénieur en intelligence artificielle basé à Fianarantsoa, Madagascar. Co-fondateur de la FinTech GoalPay et titulaire d’un Master en Intelligence Artificielle de l’ENI Fianarantsoa, il conçoit des automatisations n8n, des agents IA, des produits data et des SaaS pour des PME, startups et agences, en freelance ou intégré à leurs équipes.',
+      answer: `Angelo ANDRIANANTENAINA est un entrepreneur et ingénieur en intelligence artificielle basé à ${LOCATION_LABEL}. Co-fondateur de la FinTech GoalPay et titulaire d’un Master en Intelligence Artificielle de l’ENI Fianarantsoa, il conçoit des automatisations n8n, des agents IA, des produits data et des SaaS pour des PME, startups et agences, en freelance ou intégré à leurs équipes.`,
       disambiguation: 'Cette page concerne l’ingénieur IA et co-fondateur de GoalPay, à ne pas confondre avec le footballeur malgache homonyme.',
       factsTitle: 'En résumé',
       facts: [
@@ -184,7 +186,7 @@ export const content = {
         { label: 'Entreprise', value: 'Co-fondateur de GoalPay (FinTech, Madagascar)' },
         { label: 'Spécialités', value: 'Automatisation n8n, agents IA, data et MLOps, développement SaaS' },
         { label: 'Formation', value: 'Master en Intelligence Artificielle, ENI Fianarantsoa' },
-        { label: 'Basé à', value: 'Fianarantsoa, Madagascar (UTC+3), en remote' },
+        { label: 'Basé à', value: `${LOCATION_LABEL} (UTC+3), en remote` },
         { label: 'Langues', value: 'Français, anglais, malagasy' },
         { label: 'Collaboration', value: 'Freelance, mission longue ou intégration en équipe ou en agence' }
       ],
@@ -228,7 +230,7 @@ export const content = {
         },
         {
           q: 'Travaillez-vous avec des clients à l’international, en remote ?',
-          a: 'Oui. Je suis basé à Fianarantsoa, Madagascar (UTC+3, aligné avec l’Europe), et je travaille en remote en français et en anglais.'
+          a: `Oui. Je suis basé à ${LOCATION_LABEL} (UTC+3, aligné avec l’Europe), et je travaille en remote en français et en anglais.`
         },
         {
           q: 'Quelles technologies utilisez-vous ?',
@@ -327,7 +329,7 @@ export const content = {
       title: 'About',
       subtitle: 'Entrepreneur and AI engineer: I ship to production and think in business outcomes.',
       body: [
-        'I am Angelo ANDRIANANTENAINA, an entrepreneur and AI engineer based in Fianarantsoa, Madagascar (UTC+3, aligned with Europe). I design products that combine software engineering and artificial intelligence, and I actually ship them to production.',
+        `I am Angelo ANDRIANANTENAINA, an entrepreneur and AI engineer based in ${LOCATION_LABEL} (UTC+3, aligned with Europe). I design products that combine software engineering and artificial intelligence, and I actually ship them to production.`,
         'As co-founder of GoalPay, I designed and built a FinTech platform that has already processed more than 100 million Ariary across 4,500+ transactions. This experience taught me to code for the real world: security, performance, observability and service continuity.',
         'My Master’s degree in Artificial Intelligence (Data Governance & Engineering, ENI Fianarantsoa) gives me dual competence: understanding machine learning models and making them usable in real products (RAG, LLM, MLOps).',
         'How I work: clear, frequent communication (essential for remote and async teams), frequent deliveries rather than one big handoff, and documentation you can read without me in the room.'
@@ -423,7 +425,7 @@ export const content = {
       subtitle: 'SME, startup or technical peer — I’m glad to talk, in English or French.',
       email: 'contact@andrianantenaina-angelo.site',
       phone: '+261 34 59 92 047',
-      location: 'Fianarantsoa, Madagascar (UTC+3) · Remote-friendly',
+      location: `${LOCATION_LABEL} (UTC+3) · Remote-friendly`,
       cta: 'Send a message',
       available: 'Available for freelance missions and remote roles.',
       booking: 'Book a 30-min call',
@@ -435,10 +437,10 @@ export const content = {
     },
     aboutPage: {
       metaTitle: 'About — Angelo ANDRIANANTENAINA, entrepreneur & AI engineer',
-      metaDescription: 'Who is Angelo ANDRIANANTENAINA? Entrepreneur and AI engineer based in Fianarantsoa, Madagascar, co-founder of GoalPay. Background, expertise and links to all his profiles.',
-      role: 'Entrepreneur & AI Engineer · Fianarantsoa, Madagascar',
+      metaDescription: `Who is Angelo ANDRIANANTENAINA? Entrepreneur and AI engineer based in ${LOCATION_LABEL}, co-founder of GoalPay. Background, expertise and links to all his profiles.`,
+      role: `Entrepreneur & AI Engineer · ${LOCATION_LABEL}`,
       answerLabel: 'Who is Angelo ANDRIANANTENAINA?',
-      answer: 'Angelo ANDRIANANTENAINA is an entrepreneur and artificial intelligence engineer based in Fianarantsoa, Madagascar. Co-founder of the FinTech GoalPay and holder of a Master’s degree in Artificial Intelligence from ENI Fianarantsoa, he builds n8n automations, AI agents, data products and SaaS for SMEs, startups and agencies, as a freelancer or embedded in their teams.',
+      answer: `Angelo ANDRIANANTENAINA is an entrepreneur and artificial intelligence engineer based in ${LOCATION_LABEL}. Co-founder of the FinTech GoalPay and holder of a Master’s degree in Artificial Intelligence from ENI Fianarantsoa, he builds n8n automations, AI agents, data products and SaaS for SMEs, startups and agencies, as a freelancer or embedded in their teams.`,
       disambiguation: 'This page is about the AI engineer and co-founder of GoalPay, not to be confused with the Malagasy footballer of the same name.',
       factsTitle: 'At a glance',
       facts: [
@@ -446,7 +448,7 @@ export const content = {
         { label: 'Company', value: 'Co-founder of GoalPay (FinTech, Madagascar)' },
         { label: 'Expertise', value: 'n8n automation, AI agents, data and MLOps, SaaS development' },
         { label: 'Education', value: 'Master’s degree in Artificial Intelligence, ENI Fianarantsoa' },
-        { label: 'Based in', value: 'Fianarantsoa, Madagascar (UTC+3), remote' },
+        { label: 'Based in', value: `${LOCATION_LABEL} (UTC+3), remote` },
         { label: 'Languages', value: 'French, English, Malagasy' },
         { label: 'Engagement', value: 'Freelance, long-term contract, or embedded in a team or agency' }
       ],
@@ -490,7 +492,7 @@ export const content = {
         },
         {
           q: 'Do you work remotely with international clients?',
-          a: 'Yes. I’m based in Fianarantsoa, Madagascar (UTC+3, aligned with Europe), and I work remotely in English and French.'
+          a: `Yes. I’m based in ${LOCATION_LABEL} (UTC+3, aligned with Europe), and I work remotely in English and French.`
         },
         {
           q: 'What technologies do you use?',

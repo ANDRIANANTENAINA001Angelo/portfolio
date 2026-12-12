@@ -16,6 +16,13 @@ export const SITE_URL = (devUrl || PROD_URL).replace(/\/$/, '')
 /** Brand name: always "Angelo ANDRIANANTENAINA" (see brand-perso/02-plateforme-de-marque.md) */
 export const SITE_NAME = 'Angelo ANDRIANANTENAINA'
 export const ALT_NAME = 'ANDRIANANTENAINA Angelo'
+/**
+ * Where I live and work (JSON-LD address, llms.txt, About page, contact, FAQ).
+ * Education stays tied to ENI Fianarantsoa: do not use this for the school.
+ */
+export const LOCATION = { city: 'Antananarivo', country: 'Madagascar', countryCode: 'MG' } as const
+export const LOCATION_LABEL = `${LOCATION.city}, ${LOCATION.country}`
+
 export const OG_IMAGE = `${SITE_URL}/preview-opengraph.jpg`
 export const PROFILE_IMAGE = `${SITE_URL}/images/profile.jpg`
 
