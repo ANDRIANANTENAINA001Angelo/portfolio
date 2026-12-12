@@ -132,11 +132,7 @@ export const content = {
         completed: 'Terminé',
         'in-progress': 'En cours'
       },
-      back: 'Retour aux études de cas',
-      comingSoon: {
-        title: 'Projet RAG/LLM dédié — Bientôt',
-        text: 'Une étude de cas RAG pure (assistant documentaire) est en préparation. En attendant, l’étude de cas « AI Photo Album » illustre mon usage de LLM en production.'
-      }
+      back: 'Retour aux études de cas'
     },
     skills: {
       title: 'Compétences',
@@ -398,11 +394,7 @@ export const content = {
         completed: 'Completed',
         'in-progress': 'In progress'
       },
-      back: 'Back to case studies',
-      comingSoon: {
-        title: 'Dedicated RAG/LLM project — Coming soon',
-        text: 'A pure RAG case study (document assistant) is in preparation. Meanwhile, the "AI Photo Album" case study shows my hands-on use of LLMs in production.'
-      }
+      back: 'Back to case studies'
     },
     skills: {
       title: 'Skills',
