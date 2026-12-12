@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const DIST = 'dist'
+const errors0 = []
 const SITE = 'https://www.andrianantenaina-angelo.site'
 const KEY_TITLE_MAX = 60
 const DESC_MAX = 155
@@ -20,6 +21,12 @@ const walk = dir => {
   }
 }
 walk(DIST)
+// Only real pages (those in the sitemap): verification files from public/ (Yandex…) are not pages
+const sitemapPaths = new Set(
+  [...readFileSync(join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace(SITE, '') || '/')
+)
+pages.splice(0, pages.length, ...pages.filter(p => sitemapPaths.has('/' + relative(DIST, p).replace(/index\.html$/, ''))))
+if (pages.length !== sitemapPaths.size) errors0.push(`${sitemapPaths.size - pages.length} page(s) du sitemap absente(s) de dist/`)
 
 const decode = s => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
 const urlOf = file => '/' + relative(DIST, file).replace(/index\.html$/, '')
@@ -29,7 +36,7 @@ const fileOf = path => {
   return join(DIST, clean, 'index.html')
 }
 
-const errors = []
+const errors = [...errors0]
 const warnings = []
 const titles = new Map()
 const descs = new Map()

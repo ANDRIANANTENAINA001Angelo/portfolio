@@ -6,8 +6,10 @@ import { copyFile, mkdir, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join, relative } from 'node:path'
 import { allPages } from './src/i18n'
 import { llmsTxt, robotsTxt, sitemapXml } from './src/seo/static-files'
+import { generateOgImages } from './src/seo/og-images'
 
 const outDir = fileURLToPath(new URL('./dist', import.meta.url))
+const publicDir = fileURLToPath(new URL('./public', import.meta.url))
 
 async function listHtml(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true })
@@ -49,7 +51,10 @@ export default defineConfig({
       allPages()
         .flatMap(p => Object.values(p.paths))
         .map(path => (path === '/' ? path : path.replace(/\/$/, ''))),
+    // SEO files generated from the same data as the pages. After this, `npm run build` also runs
+    // scripts/check-dist.mjs (SEO checks, fails the build) and scripts/indexnow.mjs --build (see package.json).
     async onFinished() {
+      generateOgImages(publicDir, outDir)
       await writeFile(join(outDir, 'sitemap.xml'), sitemapXml())
       await writeFile(join(outDir, 'robots.txt'), robotsTxt())
       await writeFile(join(outDir, 'llms.txt'), llmsTxt())

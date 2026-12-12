@@ -57,3 +57,18 @@ npm run preview
 Works on Render, Vercel, Netlify, Cloudflare Pages, etc.
 Set build command: `npm run build`
 Set publish directory: `dist`
+
+### What `npm run build` does
+
+1. `vue-tsc -b`: type check.
+2. `vite-ssg build`: pre-renders every page (FR + EN), then generates `sitemap.xml`, `robots.txt`,
+   `llms.txt` and any missing Open Graph image (`src/seo/og-images.ts`, needs ImageMagick;
+   `OG_REGENERATE=1` regenerates all of them).
+3. `scripts/check-dist.mjs`: SEO checks (one h1, unique titles ≤ 60 and descriptions ≤ 155,
+   valid JSON-LD, no broken internal link). **The build fails if a check fails.**
+4. `scripts/indexnow.mjs --build`: on Render only (`RENDER=true`, or `INDEXNOW=1`), notifies
+   Bing, Yandex, Naver, Seznam and Yep of the pages that are new or whose `lastmod` changed.
+   Never fails the build. Update `dateModified` (or `CONTENT_MODIFIED`) when a page's content changes.
+
+Google does not use IndexNow: it reads the sitemap (submitted once in Search Console).
+Manual resubmission: `npm run indexnow` (all pages) or `npm run indexnow -- <url>`.
