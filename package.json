@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite-ssg build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:dist": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@unhead/vue": "^2.1.17",

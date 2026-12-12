@@ -295,8 +295,8 @@ export const services: Service[] = [
       en: 'Freelance n8n automation and AI workflows'
     },
     metaDescription: {
-      fr: 'Automatisation n8n freelance depuis Madagascar : workflows qui relient vos outils, avec des étapes IA (tri, extraction, rédaction). À partir de 800 €, livré en 1 à 5 semaines.',
-      en: 'Freelance n8n automation from Madagascar: workflows connecting your tools, with AI steps (sorting, extraction, drafting). From €800, delivered in 1 to 5 weeks.'
+      fr: 'Automatisation n8n freelance : workflows qui relient vos outils, avec étapes IA (tri, extraction, rédaction). Dès 800 €, livré en 1 à 5 semaines.',
+      en: 'Freelance n8n automation: workflows connecting your tools, with AI steps (sorting, extraction, drafting). From €800, delivered in 1 to 5 weeks.'
     },
     summary: {
       fr: 'J’automatise les tâches répétitives de votre entreprise avec n8n : des workflows qui relient vos outils (formulaires, CRM, agenda, email, facturation) et y ajoutent des étapes IA pour trier les demandes, extraire des informations, rédiger des réponses ou qualifier des prospects. Basé à Madagascar (UTC+3), je travaille à distance pour des PME et startups francophones. Comptez 800 à 2 500 € pour une automatisation et 1 500 à 4 000 € pour un workflow avec étapes IA, livrés en 1 à 5 semaines.',
@@ -404,12 +404,12 @@ export const services: Service[] = [
     slug: { fr: 'developpement-web-saas', en: 'web-saas-development' },
     title: { fr: 'Développement web & SaaS', en: 'Web & SaaS development' },
     seoTitle: {
-      fr: 'Développeur web freelance : site, MVP SaaS et intégrations API',
-      en: 'Freelance web developer: websites, SaaS MVPs and API integrations'
+      fr: 'Développeur web freelance : site, MVP SaaS et API',
+      en: 'Freelance web developer: websites, SaaS MVPs and APIs'
     },
     metaDescription: {
-      fr: 'Développeur freelance à Madagascar : site vitrine optimisé SEO, MVP SaaS prêt pour vos premiers clients, intégration d’API et de paiements (Mobile Money). De 500 à 8 000 €.',
-      en: 'Freelance developer based in Madagascar: SEO-optimised websites, SaaS MVPs ready for your first customers, API and payment integrations (Mobile Money). From €500 to €8,000.'
+      fr: 'Développeur web freelance à Madagascar : site vitrine SEO, MVP SaaS, intégration d’API et de paiements (Mobile Money). De 500 à 8 000 €.',
+      en: 'Freelance web developer in Madagascar: SEO-optimised websites, SaaS MVPs, API and payment integrations (Mobile Money). From €500 to €8,000.'
     },
     summary: {
       fr: 'Je conçois et mets en ligne des sites et des produits web qui tiennent en production : site vitrine optimisé pour Google, MVP SaaS pour tester votre marché avec de vrais clients, intégrations d’API et de paiements. Co-fondateur de GoalPay (plus de 100 millions d’Ariary traités), je travaille à distance depuis Madagascar. Comptez 500 à 1 500 € pour un site, 3 000 à 8 000 € pour un MVP.',
@@ -507,12 +507,12 @@ export const services: Service[] = [
     slug: { fr: 'data-tableaux-de-bord-modeles-predictifs', en: 'data-dashboards-predictive-models' },
     title: { fr: 'Data & modèles prédictifs', en: 'Data & predictive models' },
     seoTitle: {
-      fr: 'Freelance data : tableaux de bord, collecte de données et modèles prédictifs',
-      en: 'Freelance data services: dashboards, data collection and predictive models'
+      fr: 'Freelance data : tableaux de bord et modèles prédictifs',
+      en: 'Freelance data: dashboards and predictive models'
     },
     metaDescription: {
-      fr: 'Data scientist et ingénieur IA freelance à Madagascar : tableaux de bord KPI, collecte et enrichissement de données, modèles prédictifs mis en production (MLOps). De 500 à 4 000 €.',
-      en: 'Freelance data scientist and AI engineer based in Madagascar: KPI dashboards, data collection and enrichment, predictive models in production (MLOps). From €500 to €4,000.'
+      fr: 'Data scientist freelance à Madagascar : tableaux de bord KPI, collecte de données, modèles prédictifs en production (MLOps). De 500 à 4 000 €.',
+      en: 'Freelance data scientist in Madagascar: KPI dashboards, data collection, predictive models in production (MLOps). From €500 to €4,000.'
     },
     summary: {
       fr: 'Je transforme vos données dispersées en décisions : tableaux de bord de suivi mis à jour automatiquement, collecte et enrichissement de données (leads, prix, avis), et modèles prédictifs déployés pour anticiper ventes, stock ou demande. Titulaire d’un Master en IA, je travaille à distance depuis Madagascar. Comptez 500 à 1 800 € pour un tableau de bord ou une collecte, 1 500 à 4 000 € pour un modèle prédictif en production.',
@@ -610,12 +610,12 @@ export const services: Service[] = [
     slug: { fr: 'creation-contenu-marketing-ia', en: 'ai-content-marketing' },
     title: { fr: 'Contenu marketing avec l’IA', en: 'AI-powered content marketing' },
     seoTitle: {
-      fr: 'Création de contenu marketing avec l’IA : articles SEO et réseaux sociaux',
+      fr: 'Contenu marketing avec l’IA : articles SEO et réseaux',
       en: 'AI content marketing: SEO articles and social media'
     },
     metaDescription: {
-      fr: 'Création de contenu marketing assistée par IA : articles SEO relus, posts LinkedIn et Facebook, et système automatisé de la veille à la publication. À partir de 300 € par mois.',
-      en: 'AI-assisted content marketing: reviewed SEO articles, LinkedIn and Facebook posts, and an automated system from research to publishing. From €300 per month.'
+      fr: 'Contenu marketing assisté par IA : articles SEO relus, posts LinkedIn et Facebook, système automatisé de la veille à la publication. Dès 300 € par mois.',
+      en: 'AI-assisted content marketing: reviewed SEO articles, LinkedIn and Facebook posts, an automated system from research to publishing. From €300/month.'
     },
     summary: {
       fr: 'Je produis du contenu marketing avec l’IA, relu par un humain : articles optimisés pour Google et les moteurs IA, posts pour LinkedIn et Facebook. Je peux aussi installer chez vous un système automatisé qui va de la veille à la publication, avec votre validation avant chaque post. Comptez 300 à 900 € par mois pour un pack de contenus, 800 à 2 000 € pour le système automatisé.',

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
-import { useSeo } from '@/composables/useSeo'
+import { brandTitle, useSeo } from '@/composables/useSeo'
 import { getServiceBySlug, getServiceById, formatOfferPrice, type Service } from '@/data/services'
 import { getProjectBySlug, type Project } from '@/data/projects'
 import { homePath, servicePath, servicesPath, projectPath } from '@/i18n'
@@ -43,7 +43,7 @@ const crumbs = found
 if (found) {
   useSeo({
     lang: l,
-    title: `${service.seoTitle[l]} | Angelo`,
+    title: brandTitle(service.seoTitle[l]),
     description: service.metaDescription[l],
     keywords: service.keywords[l],
     path: servicePath(service, l),

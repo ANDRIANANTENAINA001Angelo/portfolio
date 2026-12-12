@@ -108,7 +108,7 @@ export function llmsTxt(): string {
 
   lines.push('## Case studies', '')
   for (const p of projects) {
-    lines.push(`- [${p.title.en}](${abs(projectPath(p, 'en'))}): ${p.shortDescription.en} (FR: ${abs(projectPath(p, 'fr'))})`)
+    lines.push(`- [${p.title.en}](${abs(projectPath(p, 'en'))}): ${p.shortDescription.en} FR : [${p.title.fr}](${abs(projectPath(p, 'fr'))})`)
   }
 
   lines.push('', '## Resources', '')

@@ -18,6 +18,13 @@ export interface SeoInput {
   image?: { url: string; alt: string }
 }
 
+const TITLE_MAX = 60
+/** Appends the " | Angelo" brand suffix only when the title stays within 60 characters */
+export const brandTitle = (base: string) => {
+  const full = `${base} | Angelo`
+  return full.length <= TITLE_MAX ? full : base
+}
+
 export const absoluteUrl = (path: string) => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`)
 
 function hreflangLinks(alternates: Partial<Record<Lang, string>>) {

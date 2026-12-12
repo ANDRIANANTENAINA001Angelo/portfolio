@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
-import { useSeo } from '@/composables/useSeo'
+import { brandTitle, useSeo } from '@/composables/useSeo'
 import { getArticleBySlug, type Article, type ArticleBody } from '@/data/articles'
 import { getServiceById, type Service } from '@/data/services'
 import { SITE_NAME } from '@/config'
@@ -40,7 +40,7 @@ const formatDate = (iso: string) =>
 if (found) {
   useSeo({
     lang: l,
-    title: `${body.title} | Angelo`,
+    title: brandTitle(body.title),
     description: body.description,
     path,
     alternates: {

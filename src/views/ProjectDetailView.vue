@@ -2,12 +2,11 @@
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
-import { useSeo } from '@/composables/useSeo'
+import { brandTitle, useSeo } from '@/composables/useSeo'
 import { getProjectBySlug, metricValue, ogImagePath, similarProjects, type Project } from '@/data/projects'
 import { services } from '@/data/services'
 import { homePath, projectPath, servicePath } from '@/i18n'
 import { breadcrumbSchema, projectSchema } from '@/seo/schema'
-import { SITE_NAME } from '@/config'
 import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
 
 const props = defineProps<{
@@ -41,7 +40,7 @@ if (project.value) {
   const p = project.value as Project
   useSeo({
     lang: l,
-    title: `${p.title[l]} — ${SITE_NAME}`,
+    title: brandTitle(`${p.title[l].split(' — ')[0]} — ${l === 'fr' ? 'étude de cas' : 'case study'}`),
     description: p.shortDescription[l],
     keywords: p.technologies.join(', '),
     path: projectPath(p, l),

@@ -41,7 +41,7 @@ export const articles: Article[] = [
         slug: 'sous-traiter-developpement-ia-freelance-madagascar',
         title: 'Sous-traiter le développement IA à un freelance à Madagascar',
         description:
-          'Sous-traiter un agent IA, un assistant RAG ou une intégration MCP à un freelance basé à Madagascar : fuseau horaire, langue, déroulé, NDA, marque blanche et coûts indicatifs.',
+          'Sous-traiter un agent IA, un assistant RAG ou une intégration MCP à un freelance à Madagascar : fuseau, langue, déroulé, NDA, marque blanche, coûts.',
         answer:
           'Sous-traiter le développement IA à un freelance à Madagascar fonctionne comme avec un prestataire en Europe : un cadrage écrit, un NDA si besoin, un travail directement dans vos outils (Git, Jira ou Linear, Slack) et des livraisons régulières. Le fuseau UTC+3 laisse 1 à 2 heures d’écart avec Paris. Mes tarifs vont de 250 à 400 € par jour en renfort, ou au forfait selon le projet.',
         sections: [
@@ -103,7 +103,7 @@ export const articles: Article[] = [
         slug: 'outsourcing-ai-development-freelancer-madagascar',
         title: 'Outsourcing AI development to a freelancer in Madagascar',
         description:
-          'Outsourcing an AI agent, a RAG assistant or an MCP integration to a freelancer based in Madagascar: time zone, language, process, NDA, white label and indicative costs.',
+          'Outsourcing an AI agent, RAG assistant or MCP integration to a freelancer in Madagascar: time zone, language, process, NDA, white label, costs.',
         answer:
           'Outsourcing AI development to a freelancer in Madagascar works like hiring a contractor in Europe: written scoping, an NDA if needed, work done directly in your tools (Git, Jira or Linear, Slack) and regular deliveries. The UTC+3 time zone is 1 to 2 hours ahead of Paris and 2 to 3 hours ahead of London. My rates range from €250 to €400 per day as extra capacity, or a fixed price per project.',
         sections: [
@@ -173,7 +173,7 @@ export const articles: Article[] = [
         slug: 'cout-assistant-ia-rag-entreprise',
         title: 'Combien coûte un assistant IA RAG pour une entreprise ?',
         description:
-          'Prix d’un assistant IA RAG (chatbot sur vos documents) : fourchettes par type de projet, facteurs de coût, coûts récurrents et exemple d’un assistant SAV e-commerce évalué.',
+          'Prix d’un assistant IA RAG (chatbot sur vos documents) : fourchettes, facteurs de coût, coûts récurrents et exemple d’un assistant SAV évalué.',
         answer:
           'Un assistant IA RAG, qui répond à partir des documents de votre entreprise, coûte en général entre 2 000 et 5 000 € hors taxes, pour 2 à 4 semaines de travail. Un prototype pour valider l’idée se situe entre 1 000 et 2 500 €, et un agent qui agit aussi dans vos systèmes via MCP entre 4 000 et 10 000 €. S’y ajoutent l’hébergement et les appels au modèle IA, facturés à l’usage.',
         sections: [
@@ -237,7 +237,7 @@ export const articles: Article[] = [
         slug: 'rag-ai-assistant-cost-for-business',
         title: 'How much does a RAG AI assistant cost for a business?',
         description:
-          'Cost of a RAG AI assistant (a chatbot over your documents): price ranges by project type, cost drivers, recurring costs and an example of an evaluated e-commerce support assistant.',
+          'Cost of a RAG AI assistant (a chatbot over your documents): price ranges, cost drivers, recurring costs and an evaluated support assistant example.',
         answer:
           'A RAG AI assistant, which answers from your company’s documents, usually costs between €2,000 and €5,000 excluding tax, for 2 to 4 weeks of work. A prototype to validate the idea costs €1,000 to €2,500, and an agent that also acts in your systems through MCP €4,000 to €10,000. Hosting and AI model calls come on top, billed by usage.',
         sections: [
@@ -309,7 +309,7 @@ export const articles: Article[] = [
         slug: 'mcp-model-context-protocol-explique',
         title: 'MCP (Model Context Protocol) expliqué simplement',
         description:
-          'Le MCP (Model Context Protocol) expliqué simplement : à quoi il sert, comment fonctionnent clients et serveurs, pourquoi séparer les serveurs par niveau de privilège, avec un exemple réel.',
+          'Le MCP (Model Context Protocol) expliqué simplement : à quoi il sert, clients et serveurs, séparation par niveau de privilège, avec un exemple réel.',
         answer:
           'Le MCP (Model Context Protocol) est un protocole ouvert, publié par Anthropic fin 2024, qui standardise la façon dont une application d’IA se connecte à des outils et à des données. Un serveur MCP expose des outils (lire une commande, calculer un remboursement) ; l’application IA, côté client, les découvre et les appelle. On écrit l’intégration une fois, et elle sert à tous les clients compatibles.',
         sections: [
@@ -370,7 +370,7 @@ export const articles: Article[] = [
         slug: 'mcp-model-context-protocol-explained',
         title: 'MCP (Model Context Protocol) explained simply',
         description:
-          'MCP (Model Context Protocol) explained simply: what it is for, how clients and servers work, why servers should be split by privilege level, with a real example.',
+          'MCP (Model Context Protocol) explained simply: what it is for, how clients and servers work, splitting servers by privilege level, a real example.',
         answer:
           'MCP (Model Context Protocol) is an open protocol, published by Anthropic in late 2024, that standardises how an AI application connects to tools and data. An MCP server exposes tools (read an order, compute a refund); the AI application, on the client side, discovers and calls them. You write the integration once and it works with every compatible client.',
         sections: [
@@ -439,7 +439,7 @@ export const articles: Article[] = [
         slug: 'cout-automatisation-n8n-pme',
         title: 'Combien coûte une automatisation n8n pour une PME ?',
         description:
-          'Prix d’une automatisation n8n en 2026 : fourchettes par type de projet, coûts mensuels à prévoir (hébergement, IA), calcul du retour sur investissement et déroulé d’un projet.',
+          'Prix d’une automatisation n8n en 2026 : fourchettes par projet, coûts mensuels (hébergement, IA), retour sur investissement et déroulé d’un projet.',
         answer:
           'Une automatisation n8n pour une PME coûte en général entre 800 et 2 500 € à la mise en place, selon le nombre d’outils connectés et la complexité du processus. Un système avec agents IA se situe plutôt entre 1 500 et 4 000 €. Il faut ensuite prévoir quelques euros à quelques dizaines d’euros par mois pour l’hébergement et les appels aux modèles IA.',
         sections: [

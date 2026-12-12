@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useLang } from '@/composables/useLang'
-import { useSeo, absoluteUrl } from '@/composables/useSeo'
+import { brandTitle, useSeo, absoluteUrl } from '@/composables/useSeo'
 import { services, formatOfferPrice } from '@/data/services'
 import { homePath, servicePath, servicesPath } from '@/i18n'
 import { breadcrumbSchema, businessSchema } from '@/seo/schema'
@@ -16,10 +16,8 @@ const crumbs = [
 
 useSeo({
   lang: l,
-  title: l === 'fr'
-    ? 'Services et tarifs — Développeur IA freelance à Madagascar | Angelo'
-    : 'Services and pricing — Freelance AI developer in Madagascar | Angelo',
-  description: t.value.services.hubIntro,
+  title: brandTitle(t.value.services.hubMetaTitle),
+  description: t.value.services.hubMetaDescription,
   path: servicesPath(l),
   alternates: { fr: servicesPath('fr'), en: servicesPath('en') },
   jsonLd: [
