@@ -3,7 +3,7 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useLang } from '@/composables/useLang'
 import { useSeo } from '@/composables/useSeo'
-import { getProjectBySlug, metricValue, similarProjects, type Project } from '@/data/projects'
+import { getProjectBySlug, metricValue, ogImagePath, similarProjects, type Project } from '@/data/projects'
 import { services } from '@/data/services'
 import { homePath, projectPath, servicePath } from '@/i18n'
 import { breadcrumbSchema, projectSchema } from '@/seo/schema'
@@ -47,6 +47,7 @@ if (project.value) {
     path: projectPath(p, l),
     alternates: { fr: projectPath(p, 'fr'), en: projectPath(p, 'en') },
     type: 'article',
+    image: { url: ogImagePath(p), alt: p.title[l] },
     jsonLd: [projectSchema(p, l, projectPath(p, l)), breadcrumbSchema(crumbs)]
   })
 }

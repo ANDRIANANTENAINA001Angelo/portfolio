@@ -14,6 +14,8 @@ export interface SeoInput {
   keywords?: string
   jsonLd?: Record<string, unknown>[]
   article?: { published: string; modified: string }
+  /** 1200×630 JPEG (absolute URL or site path); defaults to OG_IMAGE */
+  image?: { url: string; alt: string }
 }
 
 export const absoluteUrl = (path: string) => (path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`)
@@ -32,6 +34,10 @@ function hreflangLinks(alternates: Partial<Record<Lang, string>>) {
 export function useSeo(input: SeoInput) {
   const url = absoluteUrl(input.path)
 
+  const image = input.image
+    ? input.image.url.startsWith('http') ? input.image.url : absoluteUrl(input.image.url)
+    : OG_IMAGE
+  const imageAlt = input.image?.alt ?? `${SITE_NAME} — ${JOB_TITLE[input.lang]}`
   useHead({
     title: input.title,
     htmlAttrs: { lang: input.lang },
@@ -52,11 +58,11 @@ export function useSeo(input: SeoInput) {
       { property: 'og:url', content: url },
       { property: 'og:title', content: input.title },
       { property: 'og:description', content: input.description },
-      { property: 'og:image', content: OG_IMAGE },
+      { property: 'og:image', content: image },
       { property: 'og:image:type', content: 'image/jpeg' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: `${SITE_NAME} — ${JOB_TITLE[input.lang]}` },
+      { property: 'og:image:alt', content: imageAlt },
       { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:locale', content: input.lang === 'fr' ? 'fr_FR' : 'en_US' },
       { property: 'og:locale:alternate', content: input.lang === 'fr' ? 'en_US' : 'fr_FR' },
@@ -64,7 +70,8 @@ export function useSeo(input: SeoInput) {
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: input.title },
       { name: 'twitter:description', content: input.description },
-      { name: 'twitter:image', content: OG_IMAGE }
+      { name: 'twitter:image', content: image },
+      { name: 'twitter:image:alt', content: imageAlt }
     ],
     link: [
       { rel: 'canonical', href: url },
