@@ -11,6 +11,8 @@ export interface Project {
   slug: string
   /** Used in URL: /projets/{slug}/{tech-slug} */
   techSlug: string
+  /** Last content update (YYYY-MM-DD): sitemap lastmod and JSON-LD dateModified */
+  dateModified: string
   title: { fr: string; en: string }
   shortDescription: { fr: string; en: string }
   longDescription: { fr: string; en: string }
@@ -37,6 +39,7 @@ export const projects: Project[] = [
   {
     id: 'assistant-sav-ia-ecommerce',
     slug: 'assistant-sav-ia-ecommerce',
+    dateModified: '2026-12-12',
     techSlug: 'rag-mcp-openai',
     title: {
       fr: 'Assistant SAV IA pour e-commerce — RAG + MCP + OpenAI',
@@ -88,6 +91,7 @@ export const projects: Project[] = [
   {
     id: 'goalpay',
     slug: 'goalpay',
+    dateModified: '2026-12-12',
     techSlug: 'laravel-postgresql-websockets',
     title: {
       fr: 'GoalPay — Plateforme FinTech',
@@ -136,6 +140,7 @@ export const projects: Project[] = [
   {
     id: 'predictor-bot',
     slug: 'predictor-bot',
+    dateModified: '2026-11-19',
     techSlug: 'fastapi-xgboost-mlflow',
     title: {
       fr: 'PredictorBot — Pipeline MLOps',
@@ -184,6 +189,7 @@ export const projects: Project[] = [
   {
     id: 'ai-photo-album',
     slug: 'ai-photo-album',
+    dateModified: '2026-12-12',
     techSlug: 'laravel-fastapi-opencv-llm',
     title: {
       fr: 'AI Photo Album',
@@ -228,6 +234,7 @@ export const projects: Project[] = [
   {
     id: 'hebreu-whisper',
     slug: 'hebreu-whisper',
+    dateModified: '2026-12-12',
     techSlug: 'laravel-fastapi-speech-ocr',
     title: {
       fr: 'Hébreu Whisper — Transcription & Analyse',

@@ -6,6 +6,7 @@
 import { services, getServiceBySlug, type Service } from './data/services'
 import { projects, getProjectUrl, type Project } from './data/projects'
 import { articles, getArticleBySlug, type Article } from './data/articles'
+import { CONTENT_MODIFIED } from './config'
 
 export type Lang = 'fr' | 'en'
 export const LANGS: Lang[] = ['fr', 'en']
@@ -100,20 +101,30 @@ export interface SitePage {
   kind: PageKind
   /** Missing language = page not translated (articles only) */
   paths: Partial<Record<Lang, string>>
+  /** Last content update (YYYY-MM-DD) */
+  lastmod: string
 }
+
+const latest = (dates: string[]) => dates.reduce((a, b) => (b > a ? b : a), '')
+
+/** Most recent update across the site's content (home, about, ProfilePage) */
+export const siteLastModified = () =>
+  latest([CONTENT_MODIFIED, ...services.map(s => s.dateModified), ...projects.map(p => p.dateModified), ...articles.map(a => a.dateModified)])
 
 /** Every pre-rendered page, with its FR/EN alternates. */
 export function allPages(): SitePage[] {
   const both = (fn: (l: Lang) => string) => ({ fr: fn('fr'), en: fn('en') })
+  const site = siteLastModified()
   return [
-    { kind: 'home', paths: both(homePath) },
-    { kind: 'about', paths: both(aboutPath) },
-    { kind: 'services', paths: both(servicesPath) },
-    ...services.map(s => ({ kind: 'service' as const, paths: both(l => servicePath(s, l)) })),
-    ...projects.map(p => ({ kind: 'project' as const, paths: both(l => projectPath(p, l)) })),
-    { kind: 'resources', paths: both(resourcesPath) },
+    { kind: 'home', paths: both(homePath), lastmod: site },
+    { kind: 'about', paths: both(aboutPath), lastmod: site },
+    { kind: 'services', paths: both(servicesPath), lastmod: latest([CONTENT_MODIFIED, ...services.map(s => s.dateModified)]) },
+    ...services.map(s => ({ kind: 'service' as const, paths: both(l => servicePath(s, l)), lastmod: s.dateModified })),
+    ...projects.map(p => ({ kind: 'project' as const, paths: both(l => projectPath(p, l)), lastmod: p.dateModified })),
+    { kind: 'resources', paths: both(resourcesPath), lastmod: latest(articles.map(a => a.dateModified)) },
     ...articles.map(a => ({
       kind: 'article' as const,
+      lastmod: a.dateModified,
       paths: Object.fromEntries(
         LANGS.flatMap(l => {
           const path = articlePath(a, l)

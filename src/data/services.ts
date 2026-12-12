@@ -39,6 +39,8 @@ export interface Service {
   title: L
   /** <title> and H1 of the service page, carries the target query */
   seoTitle: L
+  /** Last content update (YYYY-MM-DD): sitemap lastmod and JSON-LD dateModified */
+  dateModified: string
   metaDescription: L
   /** Answer-first summary (AEO): who, what, where, how much, how long */
   summary: L
@@ -65,6 +67,7 @@ export interface Service {
 export const services: Service[] = [
   {
     id: 'ai-agents-rag-mcp',
+    dateModified: '2026-12-12',
     slug: { fr: 'developpement-agents-ia-rag-mcp', en: 'ai-agent-rag-mcp-development' },
     title: { fr: 'Agents IA, RAG & MCP', en: 'AI agents, RAG & MCP' },
     seoTitle: {
@@ -284,6 +287,7 @@ export const services: Service[] = [
   },
   {
     id: 'automation-ai-agents',
+    dateModified: '2026-12-12',
     slug: { fr: 'automatisation-n8n-agents-ia', en: 'n8n-automation-ai-agents' },
     title: { fr: 'Automatisation n8n & workflows IA', en: 'n8n Automation & AI Workflows' },
     seoTitle: {
@@ -396,6 +400,7 @@ export const services: Service[] = [
   },
   {
     id: 'web-saas-development',
+    dateModified: '2026-11-19',
     slug: { fr: 'developpement-web-saas', en: 'web-saas-development' },
     title: { fr: 'Développement web & SaaS', en: 'Web & SaaS development' },
     seoTitle: {
@@ -498,6 +503,7 @@ export const services: Service[] = [
   },
   {
     id: 'data-dashboards',
+    dateModified: '2026-11-19',
     slug: { fr: 'data-tableaux-de-bord-modeles-predictifs', en: 'data-dashboards-predictive-models' },
     title: { fr: 'Data & modèles prédictifs', en: 'Data & predictive models' },
     seoTitle: {
@@ -600,6 +606,7 @@ export const services: Service[] = [
   },
   {
     id: 'ai-content-marketing',
+    dateModified: '2026-11-19',
     slug: { fr: 'creation-contenu-marketing-ia', en: 'ai-content-marketing' },
     title: { fr: 'Contenu marketing avec l’IA', en: 'AI-powered content marketing' },
     seoTitle: {

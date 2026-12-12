@@ -12,7 +12,7 @@ import { linkTargets } from '../utils/richText'
 
 const abs = (path: string) => (path === '/' ? `${PROD_URL}/` : `${PROD_URL}${path}`)
 
-export function sitemapXml(today = new Date().toISOString().slice(0, 10)): string {
+export function sitemapXml(): string {
   const priority = {
     home: '1.0', about: '0.8', services: '0.9', service: '0.9', project: '0.7', resources: '0.6', article: '0.7'
   } as const
@@ -29,7 +29,7 @@ export function sitemapXml(today = new Date().toISOString().slice(0, 10)): strin
       return [
         '  <url>',
         `    <loc>${abs(page.paths[lang]!)}</loc>`,
-        `    <lastmod>${today}</lastmod>`,
+        `    <lastmod>${page.lastmod}</lastmod>`,
         `    <priority>${priority[page.kind]}</priority>`,
         ...alternates,
         '  </url>'

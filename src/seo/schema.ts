@@ -7,7 +7,7 @@ import { SITE_URL, SITE_NAME, ALT_NAME, OG_IMAGE, PROFILE_IMAGE, SOCIAL, PROFILE
 import { services, type Service } from '@/data/services'
 import type { Project } from '@/data/projects'
 import type { Article, ArticleBody } from '@/data/articles'
-import { aboutPath, servicePath, type Lang } from '@/i18n'
+import { aboutPath, servicePath, siteLastModified, type Lang } from '@/i18n'
 import { absoluteUrl } from '@/composables/useSeo'
 
 export const PERSON_ID = `${SITE_URL}/#person`
@@ -82,7 +82,7 @@ export function profilePageSchema(lang: Lang) {
     '@type': 'ProfilePage',
     url: absoluteUrl(aboutPath(lang)),
     inLanguage: lang,
-    dateModified: new Date().toISOString().slice(0, 10),
+    dateModified: siteLastModified(),
     mainEntity: personSchema(lang)
   }
 }
@@ -220,6 +220,7 @@ export function projectSchema(project: Project, lang: Lang, path: string) {
     abstract: project.challenge[lang],
     url: absoluteUrl(path),
     inLanguage: lang,
+    dateModified: project.dateModified,
     image: project.images.map(img => absoluteUrl(img.src)),
     author: { '@id': PERSON_ID },
     keywords: project.technologies.join(', '),

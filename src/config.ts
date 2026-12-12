@@ -20,6 +20,9 @@ export const ALT_NAME = 'ANDRIANANTENAINA Angelo'
  * Where I live and work (JSON-LD address, llms.txt, About page, contact, FAQ).
  * Education stays tied to ENI Fianarantsoa: do not use this for the school.
  */
+/** Last update of the general texts in src/data/content.ts (home, about, FAQ): update when they change */
+export const CONTENT_MODIFIED = '2026-12-12'
+
 export const LOCATION = { city: 'Antananarivo', country: 'Madagascar', countryCode: 'MG' } as const
 export const LOCATION_LABEL = `${LOCATION.city}, ${LOCATION.country}`
 
