@@ -33,3 +33,12 @@ dist-ssr
 # Personal research exports (contain personal data)
 *Recherche Google.html
 /brand-perso/
+
+# Build artefacts and stray files
+*.tsbuildinfo
+*.zip
+cmds.txt
+*(1).*
+
+# Personal notes, kept on disk only
+/PRIVATE/
